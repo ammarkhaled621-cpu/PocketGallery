@@ -48,8 +48,8 @@ export const standardTheme: Theme = {
     background: '#F6F4F0', // warm paper, calmer than pure white
     surface: '#FFFFFF',
     text: '#1A1A1A', // 17:1 on white
-    textSecondary: '#454545', // 9.7:1 on white
-    primary: '#1F4E79', // 8.6:1 with white text
+    textSecondary: '#454545', // 9.6:1 on white
+    primary: '#1F4E79', // 8.7:1 with white text
     onPrimary: '#FFFFFF',
     border: '#7A7A7A', // 4.3:1, above the 3:1 needed for controls
     placeholder: '#E6E2DA',
@@ -74,7 +74,7 @@ export const highContrastTheme: Theme = {
     surface: '#000000',
     text: '#FFFFFF', // 21:1
     textSecondary: '#FFFFFF',
-    primary: '#FFE500', // yellow buttons with black text, 17:1
+    primary: '#FFE500', // yellow buttons with black text, 16.5:1
     onPrimary: '#000000',
     border: '#FFFFFF',
     placeholder: '#1F1F1F',
