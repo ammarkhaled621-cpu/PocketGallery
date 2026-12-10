@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" font-family="Helvetica, Arial, sans-serif">
+<rect width="1200" height="860" fill="#fbfaf7"/>
+<rect x="40" y="40" width="380" height="780" rx="34" fill="#fff" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="190" y="52" width="80" height="8" rx="4" fill="#1a1a1a"/>
+<text x="460" y="70" font-size="30" font-weight="bold" fill="#1a1a1a">Sketch 1 — Search and results</text>
+<text x="460" y="98" font-size="15" fill="#666">Pocket Gallery · wireframe sketch · red notes = design principles and first decisions</text>
+<text x="60" y="110" font-size="28" font-weight="bold" fill="#1a1a1a" text-anchor="start">Search</text>
+<rect x="60" y="130" width="340" height="56" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+<text x="74" y="165" font-size="20" font-weight="normal" fill="#1a1a1a" text-anchor="start">cat</text>
+<text x="386" y="165" font-size="15" font-weight="normal" fill="#666" text-anchor="end">✕ Clear</text>
+<text x="60" y="212" font-size="15" font-weight="normal" fill="#666" text-anchor="start">Showing 20 of 84 results</text>
+<rect x="60" y="226" width="340" height="190" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+<rect x="70" y="236" width="320" height="110" rx="4" fill="#d9d6cf" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="70" y1="236" x2="390" y2="346" stroke="#aaa" stroke-width="1.5"/>
+<line x1="390" y1="236" x2="70" y2="346" stroke="#aaa" stroke-width="1.5"/>
+<text x="230.0" y="296.0" font-size="14" font-weight="normal" fill="#666" text-anchor="middle">picture</text>
+<text x="72" y="371" font-size="19" font-weight="bold" fill="#1a1a1a" text-anchor="start">Cat and Butterfly</text>
+<text x="72" y="396" font-size="15" font-weight="normal" fill="#666" text-anchor="start">Min Zhen (Chinese, 1730–after 1788)</text>
+<rect x="60" y="428" width="340" height="190" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+<rect x="70" y="438" width="320" height="110" rx="4" fill="#f1efe9" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="230.0" y="488" font-size="14" font-weight="normal" fill="#666" text-anchor="middle">Data saver: picture not loaded</text>
+<text x="230.0" y="512" font-size="15" font-weight="bold" fill="#1a1a1a" text-anchor="middle">[ Tap to load picture ]</text>
+<text x="72" y="573" font-size="19" font-weight="bold" fill="#1a1a1a" text-anchor="start">Cat Coffin</text>
+<text x="72" y="598" font-size="15" font-weight="normal" fill="#666" text-anchor="start">Artist unknown</text>
+<rect x="60" y="630" width="340" height="52" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+<text x="230.0" y="662" font-size="18" font-weight="bold" fill="#1a1a1a" text-anchor="middle">Load more results</text>
+<text x="230.0" y="706" font-size="13" font-weight="normal" fill="#666" text-anchor="middle">Data: Cleveland Museum of Art (CC0)</text>
+<line x1="40" y1="736" x2="420" y2="736" stroke="#1a1a1a" stroke-width="2"/>
+<circle cx="103.33333333333334" cy="764" r="10" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<text x="103.33333333333334" y="798" font-size="17" font-weight="bold" fill="#1a1a1a" text-anchor="middle">Search</text>
+<circle cx="230.0" cy="764" r="10" fill="none" stroke="#666" stroke-width="2"/>
+<text x="230.0" y="798" font-size="17" font-weight="normal" fill="#666" text-anchor="middle">Saved</text>
+<circle cx="356.6666666666667" cy="764" r="10" fill="none" stroke="#666" stroke-width="2"/>
+<text x="356.6666666666667" y="798" font-size="17" font-weight="normal" fill="#666" text-anchor="middle">Settings</text>
+<line x1="462" y1="144" x2="400" y2="130" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="400" cy="130" r="13" fill="#b3261e"/>
+<text x="400" y="135" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="470" y="150" font-size="17" font-weight="bold" fill="#b3261e" text-anchor="start">Search waits for a pause (C8, D2)</text>
+<text x="470" y="171" font-size="16" font-weight="normal" fill="#1a1a1a" text-anchor="start">Search runs ~0.6 s after typing stops or on the keyboard's</text>
+<text x="470" y="192" font-size="16" font-weight="normal" fill="#1a1a1a" text-anchor="start">Search key; an older request is cancelled. Last search is</text>
+<text x="470" y="213" font-size="16" font-weight="normal" fill="#1a1a1a" text-anchor="start">restored after a restart (Mikko: continuity).</text>
+<line x1="462" y1="249" x2="392" y2="256" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="392" cy="256" r="13" fill="#b3261e"/>
+<text x="392" y="261" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text x="470" y="255" font-size="17" font-weight="bold" fill="#b3261e" text-anchor="start">One-column list of big cards (D3)</text>
+<text x="470" y="276" font-size="16" font-weight="normal" fill="#1a1a1a" text-anchor="start">Alignment: picture, title and artist share one left edge.</text>
+<text x="470" y="297" font-size="16" font-weight="normal" fill="#1a1a1a" text-anchor="start">Repetition: every card has the same order. Hierarchy:</text>
+<text x="470" y="318" font-size="16" font-weight="normal" fill="#1a1a1a" text-anchor="start">title bold and large, artist smaller. Whole card is the button.</text>
+<line x1="462" y1="354" x2="392" y2="498" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="392" cy="498" r="13" fill="#b3261e"/>
+<text x="392" y="503" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<text x="470" y="360" font-size="17" font-weight="bold" fill="#b3261e" text-anchor="start">Data saver (Mikko, E2)</text>
+<text x="470" y="381" font-size="16" font-weight="normal" fill="#1a1a1a" text-anchor="start">Pictures in the list do not load by themselves; a tap</text>
+<text x="470" y="402" font-size="16" font-weight="normal" fill="#1a1a1a" text-anchor="start">loads one. Missing artist → "Artist unknown" (D5).</text>
+<line x1="462" y1="439" x2="392" y2="656" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="392" cy="656" r="13" fill="#b3261e"/>
+<text x="392" y="661" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<text x="470" y="445" font-size="17" font-weight="bold" fill="#b3261e" text-anchor="start">Load more as a button, page size 20 (D4)</text>
+<text x="470" y="466" font-size="16" font-weight="normal" fill="#1a1a1a" text-anchor="start">No endless scroll: Mikko decides when data is spent,</text>
+<text x="470" y="487" font-size="16" font-weight="normal" fill="#1a1a1a" text-anchor="start">Raili is not surprised by a moving list. Counter shows</text>
+<text x="470" y="508" font-size="16" font-weight="normal" fill="#1a1a1a" text-anchor="start">how many results exist (feedback).</text>
+<line x1="462" y1="544" x2="392" y2="702" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="392" cy="702" r="13" fill="#b3261e"/>
+<text x="392" y="707" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">5</text>
+<text x="470" y="550" font-size="17" font-weight="bold" fill="#b3261e" text-anchor="start">Data source always visible (C8)</text>
+<line x1="462" y1="594" x2="392" y2="770" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="392" cy="770" r="13" fill="#b3261e"/>
+<text x="392" y="775" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">6</text>
+<text x="470" y="600" font-size="17" font-weight="bold" fill="#b3261e" text-anchor="start">Bottom tabs with icon AND word (D1)</text>
+<text x="470" y="621" font-size="16" font-weight="normal" fill="#1a1a1a" text-anchor="start">Space and proximity: three big targets in thumb reach</text>
+<text x="470" y="642" font-size="16" font-weight="normal" fill="#1a1a1a" text-anchor="start">for one-handed use (Mikko); no icon without a word (Raili).</text>
+<text x="470" y="720" font-size="15" font-weight="normal" fill="#1a1a1a" text-anchor="start">States on this screen (D8): typing → loading (spinner + "Searching…")</text>
+<text x="470" y="742" font-size="15" font-weight="normal" fill="#1a1a1a" text-anchor="start">→ results / "No artworks found for 'x'" / error with [Try again].</text>
+<text x="470" y="774" font-size="15" font-weight="bold" fill="#1a1a1a" text-anchor="start">Principles marked: alignment, hierarchy, repetition, proximity, space.</text>
+</svg>
