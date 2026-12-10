@@ -11,7 +11,7 @@ const row: SavedArtworkRow = {
   creationDate: '1788',
   imageUrl: 'https://x/a.jpg',
   imageAspectRatio: 0.64,
-  localImageUri: 'file:///docs/saved-images/1.jpg',
+  localImageFile: '1.jpg',
   detailJson: JSON.stringify({ facts: [{ label: 'Type', value: 'Painting' }], description: 'Text', webUrl: 'https://c' }),
   savedAt: 1,
 };

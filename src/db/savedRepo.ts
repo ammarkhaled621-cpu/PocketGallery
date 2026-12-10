@@ -22,7 +22,7 @@ export async function getSaved(id: number): Promise<SavedArtworkRow | undefined>
 /** Saves an artwork. If it is already saved the row is replaced with the newer data. */
 export async function saveArtwork(
   artwork: ArtworkSummary | ArtworkDetail,
-  localImageUri: string | null,
+  localImageFile: string | null,
 ): Promise<SavedArtworkRow> {
   const isDetail = 'facts' in artwork;
   const row: SavedArtworkRow = {
@@ -32,7 +32,7 @@ export async function saveArtwork(
     creationDate: isDetail ? artwork.creationDate : null,
     imageUrl: artwork.imageUrl,
     imageAspectRatio: artwork.imageAspectRatio,
-    localImageUri,
+    localImageFile,
     detailJson: isDetail ? JSON.stringify(artwork) : null,
     savedAt: Date.now(),
   };
@@ -48,8 +48,8 @@ export async function restoreSaved(row: SavedArtworkRow): Promise<void> {
   await db.insert(savedArtworks).values(row).onConflictDoNothing();
 }
 
-export async function setLocalImage(id: number, localImageUri: string | null): Promise<void> {
-  await db.update(savedArtworks).set({ localImageUri }).where(eq(savedArtworks.id, id));
+export async function setLocalImage(id: number, localImageFile: string | null): Promise<void> {
+  await db.update(savedArtworks).set({ localImageFile }).where(eq(savedArtworks.id, id));
 }
 
 /** Removes a saved work and returns the removed row so it can be restored. */
@@ -59,9 +59,9 @@ export async function removeSaved(id: number): Promise<SavedArtworkRow | undefin
   return row;
 }
 
-export async function allLocalImageUris(): Promise<string[]> {
-  const rows = await db.select({ uri: savedArtworks.localImageUri }).from(savedArtworks);
-  return rows.map((r) => r.uri).filter((u): u is string => !!u);
+export async function allLocalImageFiles(): Promise<string[]> {
+  const rows = await db.select({ file: savedArtworks.localImageFile }).from(savedArtworks);
+  return rows.map((r) => r.file).filter((f): f is string => !!f);
 }
 
 /** Turns a stored row back into the shapes the UI uses. Bad JSON falls back to the basic fields. */

@@ -5,7 +5,7 @@ CREATE TABLE `saved_artworks` (
 	`creation_date` text,
 	`image_url` text,
 	`image_aspect_ratio` real,
-	`local_image_uri` text,
+	`local_image_file` text,
 	`detail_json` text,
 	`saved_at` integer NOT NULL
 );

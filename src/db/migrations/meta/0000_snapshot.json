@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "b6c242f3-d720-43b2-8b66-5040dc771432",
+  "id": "0e7f0645-976c-4185-92a9-f1c2f5189830",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "saved_artworks": {
@@ -49,8 +49,8 @@
           "notNull": false,
           "autoincrement": false
         },
-        "local_image_uri": {
-          "name": "local_image_uri",
+        "local_image_file": {
+          "name": "local_image_file",
           "type": "text",
           "primaryKey": false,
           "notNull": false,

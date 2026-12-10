@@ -11,8 +11,9 @@ export const savedArtworks = sqliteTable('saved_artworks', {
   /** Remote web picture (about 900 px) */
   imageUrl: text('image_url'),
   imageAspectRatio: real('image_aspect_ratio'),
-  /** Copy of the picture in the app's document folder, so it opens without a network */
-  localImageUri: text('local_image_uri'),
+  /** File name of the picture copy in the app's document folder, so it opens without a network.
+   *  Only the name is stored: the folder path can change when the app is updated (iOS). */
+  localImageFile: text('local_image_file'),
   /** The full ArtworkDetail as JSON (facts, description…) for the offline detail screen */
   detailJson: text('detail_json'),
   /** Unix time in ms; newest first in the Saved list */
