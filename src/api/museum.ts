@@ -140,7 +140,7 @@ async function getJson(url: string, signal?: AbortSignal): Promise<unknown> {
     if (!response.ok) throw new ApiError('server', `HTTP ${response.status}`);
     try {
       return await response.json();
-    } catch (e) {
+    } catch {
       if (timedOut) throw new ApiError('timeout');
       if (signal?.aborted) throw abortError();
       throw new ApiError('badData', 'invalid JSON');

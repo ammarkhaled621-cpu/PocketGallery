@@ -23,7 +23,8 @@
     },
     "plugins": [
       "expo-sqlite",
-      "expo-image"
+      "expo-image",
+      "expo-font"
     ]
   }
 }

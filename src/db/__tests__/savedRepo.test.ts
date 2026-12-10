@@ -1,8 +1,8 @@
 // Only the pure mapping is tested here; the database itself runs on the phone.
-jest.mock('../client', () => ({ db: {} }));
-
 import { rowToDetail, rowToSummary } from '../savedRepo';
 import type { SavedArtworkRow } from '../schema';
+
+jest.mock('../client', () => ({ db: {} })); // hoisted above the imports by babel-jest
 
 const row: SavedArtworkRow = {
   id: 1,
