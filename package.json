@@ -35,7 +35,8 @@
     "web": "expo start --web",
     "test": "jest",
     "typecheck": "tsc --noEmit",
-    "test:live": "LIVE=1 jest -c jest.live.config.js"
+    "test:live": "LIVE=1 jest -c jest.live.config.js",
+    "db:generate": "drizzle-kit generate"
   },
   "private": true,
   "jest": {
