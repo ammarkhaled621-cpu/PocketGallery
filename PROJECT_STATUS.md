@@ -31,7 +31,7 @@ Legend: ✅ done and verified · 🟡 in progress / built but not yet verified o
 | Public repo, first commit = empty Expo project | ✅ `a42a40c Initial commit`, repo public (verified with `gh repo view`) |
 | `design/` sketches committed before screen code | ✅ `640f248` sketches; first screen code in `ea51bed` (verified with `git log`) |
 | README: how to run + Expo SDK version | ✅ README.md (SDK 58, Node versions from `expo` package engines) |
-| ≥ 8 commits with clear messages | ✅ 13 after this commit |
+| ≥ 8 commits with clear messages | ✅ 12 as of 2026-12-12 docs commit; count with `git rev-list --count main` |
 | Tag `before-test` | ✅ on `c900a96` (the version Ammar tested), pushed; verified with `git ls-remote --tags` |
 | Tag `v1-final` | ⬜ only after the phone break-it tests pass and screenshots are in |
 | No fetch / no SQL in screen files | ✅ grep of `src/screens/` finds no fetch, drizzle, db or SQL (re-check before each tag) |
