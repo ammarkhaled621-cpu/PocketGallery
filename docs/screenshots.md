@@ -1,23 +1,67 @@
 # Screenshots needed from the phone
 
 Take these on the **current `main` version** (after `git pull`, `npm install`, `npm start`). Save them as
-`docs/screenshots/<ID>.png` (e.g. `docs/screenshots/S2.png`) so the decision records and break-it
-results can point to them. Android: Power + Volume down.
+`docs/screenshots/<ID>-<short-description>.png` (e.g. `docs/screenshots/S2-cat-results.png`) so the
+decision records and break-it results can point to them. Android: Power + Volume down; iPhone: Side button + Volume up.
 
-## Status (2026-12-12)
+## Evidence available (checked 2026-12-12)
 
-No screenshot files are in the repository yet (`docs/screenshots/` does not exist).
+Nine phone screenshots were added on 2026-12-12 (taken 17:31–17:36, Expo Go). Each one was opened and
+compared with the list below. They were renamed from the phone's `IMG_0264–0272.PNG` names; the image
+bytes are unchanged (same MD5 before and after).
 
-| Group | Test done? | Screenshot |
+| File | Original | What it actually shows | Counts as |
+|---|---|---|---|
+| `S1-search-empty.png` | IMG_0264 | Search tab, empty field, the five suggestion buttons, data source line, tab bar with icon + word | **S1** ✅ full |
+| `S2-cat-results-partial.png` | IMG_0266 | `cat` results scrolled down: "Cat Coffin – Artist unknown" and "Cat and Butterfly – Min Zhen …" cards | **S2** 🟡 partial: not the top of the list, so the "Showing 20 of 84 results" counter is not visible. Also shows the missing-artist case ("Artist unknown") |
+| `S2-cat-results-partial-duplicate.png` | IMG_0265 | Same list and same moment, scrolled a little less (artist line of the second card is under the tab bar) | Duplicate of the file above; not needed in the report |
+| `S5-detail-top-partial.png` | IMG_0267 | Detail of **Cat and Butterfly**: Back, picture, **View full screen**, title, artist, date 1788 | **S5** 🟡 partial: the **Save** button is below the edge of the screenshot |
+| `S7-comfort-view.png` | IMG_0272 | Comfort view: picture alone on black, **Close full screen** button | **S7** ✅ full |
+| `S9-saved-list-high-contrast.png` | IMG_0269 | Saved tab in High contrast: "1 saved · open without a network", Cat and Butterfly with **Remove** | **S9** 🟡 partial: one work (S9 asks for 2–3) and High contrast instead of the standard theme. Also usable as High contrast evidence for D7 / E1 |
+| `S9-saved-list-high-contrast-second.png` | IMG_0271 | Looks identical to the file above, same minute (17:36), but a different file | Taken right after the Undo bar below. **If Ammar tapped UNDO before taking it**, it shows the work restored (evidence for D6). Ammar to confirm; until then treat it as a duplicate |
+| `S10-undo-bar-high-contrast.png` | IMG_0270 | Saved tab in High contrast right after **Remove**: "Removed "Cat and Butterfly" from saved works" + **UNDO**; the bar sits above the tab bar; empty state behind it | **S10** ✅ (High contrast, not standard). The empty state behind the bar is **S11** 🟡 partial (S11 asks for it after the bar has gone) |
+| `S13-settings-high-contrast.png` | IMG_0268 | Settings in High contrast, **High contrast On**, **Data saver On**, font-size note, data source | **S13** ✅ (Data saver is also on, which the screenshot shows openly) |
+
+What these screenshots do **not** show:
+
+- **No break-it case (B1–B16).** Wi-Fi is on in every image, there is no error, no `zzqqxx` / `&&&` /
+  `<script>` search, no long title, no Load more counter, and nothing proves the largest font size or a
+  screen reader. They are therefore **not** used as break-it evidence.
+- **The phone looks like an iPhone/iOS device** (Expo Go's blue tools button, iOS status icons on the
+  right). The B16 instructions say TalkBack (Android); on iOS the screen reader is **VoiceOver**. The
+  report should name the screen reader that was actually used.
+
+## Status by ID
+
+| ID | Status | File |
 |---|---|---|
-| S1–S16 main flow | ✅ main flow passed on the phone (Ammar, 2026-12-12) | ⬜ 16 to add |
-| B1–B16 break-it | ✅ all 16 passed on the phone (Ammar, 2026-12-12) | ⬜ 17 to add (B16a, B16b) — **required for report grade 3** |
-| V1 `before-test`, `<script>` | ⬜ not run yet | ⬜ to take |
-| V2 current, `<script>` | ✅ same as B7 | ⬜ reuse B7 |
-| T1–T3 test tasks | ⬜ taps and time not measured yet | ⬜ 3 to take |
+| S1 | ✅ | `S1-search-empty.png` |
+| S2 | 🟡 partial (no counter) | `S2-cat-results-partial.png` |
+| S3 | ⬜ missing | |
+| S4 | ⬜ missing | |
+| S5 | 🟡 partial (no Save button) | `S5-detail-top-partial.png` |
+| S6 | ⬜ missing | |
+| S7 | ✅ | `S7-comfort-view.png` |
+| S8 | ⬜ missing | |
+| S9 | 🟡 partial (1 work, High contrast) | `S9-saved-list-high-contrast.png` |
+| S10 | ✅ (High contrast) | `S10-undo-bar-high-contrast.png` |
+| S11 | 🟡 partial (Undo bar still showing) | `S10-undo-bar-high-contrast.png` |
+| S12 | ⬜ missing (both settings off) | |
+| S13 | ✅ | `S13-settings-high-contrast.png` |
+| S14 | ⬜ missing (results in High contrast) | |
+| S15 | ⬜ missing (detail in High contrast) | |
+| S16 | ⬜ missing (Data saver results) | |
+| B1–B16 | ⬜ missing: tests **passed** on the phone (Ammar's report), but no screenshot yet; **required for report grade 3** | |
+| V1 | ⬜ not run yet (`<script>` on `before-test`) | |
+| V2 | ⬜ missing (can reuse B7) | |
+| T1–T3 | ⬜ not measured yet (taps, time, end-state screenshot) | |
 
-If you already took the B screenshots during the break-it round, just copy them into
-`docs/screenshots/` with these names; there is no need to repeat the tests.
+Totals: S1–S16 → 5 full, 4 partial, 7 missing. B1–B16 → 0 of 17 files. V → 0 of 2. T → 0 of 3.
+
+The most important gap for the grade is B1–B16. If you took any of them during the break-it round,
+copy them in as `docs/screenshots/B<n>-<short-description>.png`; there is no need to repeat the tests.
+For the partial S screenshots, one extra screenshot each is enough (e.g. scroll to the top of `cat`
+for S2, scroll down a little on the detail screen for S5 and S6).
 
 Unless a line says otherwise: standard theme, Data saver **off**, normal font size, network **on**.
 

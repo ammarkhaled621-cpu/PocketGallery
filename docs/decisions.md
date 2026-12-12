@@ -5,6 +5,8 @@
 > field names automated tests that were run, phone tests Ammar reported as passed, and screenshot IDs
 > from `docs/screenshots.md`. A record counts only when its evidence is real, so before the report put
 > the actual screenshot in place of each "to add" and the measured taps/time in place of each "to measure".
+> Which screenshot IDs already have a file (and which are only partial) is tracked in `docs/screenshots.md`
+> ("Status by ID"): on 2026-12-12, S1, S7, S10 and S13 are in, S2, S5, S9 and S11 are partial.
 >
 > **Compared record for step 6: D9** (the `before-test` and `v1-final` versions behave differently;
 > screenshots V1 and V2).
@@ -343,7 +345,7 @@ on the phone, not a table.
   version, to save data.
 - **Code:** `src/screens/ComfortViewScreen.tsx`, `src/screens/ArtworkDetailScreen.tsx`
   (`openComfortView`), `src/components/AppButton.tsx` (`onDark`).
-- **Evidence:** main-flow "full-screen view" passed on Ammar's phone (2026-12-12); screenshot S7 to add; test task T1 (taps, time) to measure.
+- **Evidence:** main-flow "full-screen view" passed on Ammar's phone (2026-12-12); screenshot S7 (`docs/screenshots/S7-comfort-view.png`); test task T1 (taps, time) to measure.
 
 ## E2 Mikko: Data saver
 - **Need:** a small data plan that runs out quickly (journey step 4).
