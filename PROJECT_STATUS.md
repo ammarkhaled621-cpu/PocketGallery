@@ -31,13 +31,13 @@ Legend: ✅ done and verified · 🟡 in progress / built but not yet verified o
 | Public repo, first commit = empty Expo project | ✅ `a42a40c Initial commit`, repo public (verified with `gh repo view`) |
 | `design/` sketches committed before screen code | ✅ `640f248` sketches; first screen code in `ea51bed` (verified with `git log`) |
 | README: how to run + Expo SDK version | ✅ README.md (SDK 58, Node versions from `expo` package engines) |
-| ≥ 8 commits with clear messages | 🟡 8 after this commit |
-| Tag `before-test` | ⬜ after Ammar's first phone run confirms the app works |
-| Tag `v1-final` | ⬜ |
+| ≥ 8 commits with clear messages | ✅ 13 after this commit |
+| Tag `before-test` | ✅ on `c900a96` (the version Ammar tested), pushed; verified with `git ls-remote --tags` |
+| Tag `v1-final` | ⬜ only after the phone break-it tests pass and screenshots are in |
 | No fetch / no SQL in screen files | ✅ grep of `src/screens/` finds no fetch, drizzle, db or SQL (re-check before each tag) |
 
 ## Requirements C1–C8 (slide 10)
-🟡 = built, type-checked, linted and bundled, **not yet tried on a phone**.
+Phone status: main flow passed on Ammar's phone on 2026-12-12 (`before-test` version). Break-it fixes after that (F1–F7) still need the phone round.
 
 | # | Requirement | Status | Where |
 |---|---|---|---|
@@ -65,11 +65,11 @@ Legend: ✅ done and verified · 🟡 in progress / built but not yet verified o
 |---|---|
 | Personas in own words, scenarios, Mermaid journey ≥ 6 steps, 3 test tasks | 🟡 draft in `docs/users.md`; personas must be rewritten in Ammar's own words |
 | 3 digital sketches with first decisions | ✅ `design/` |
-| Decision records D1–D13, E1–E3 (7 fields each) | ⬜ next; Evidence fields need Ammar's screenshots |
-| D8 state table + Mermaid state diagram | ⬜ |
-| D12 ER diagram | ⬜ |
-| All 7 design principles + 5 UX rules used; ISO 25010 in every record | ⬜ (5 UX rules: see open question 2) |
-| Break-it tests with screenshots | ⬜ needs Ammar's phone |
+| Decision records D1–D13, E1–E3 (7 fields each) | 🟡 `docs/decisions.md`: all 16 × 7 fields; every Code reference checked to exist; Evidence still needs screenshots (marked "to take") |
+| D8 state table + Mermaid state diagram | ✅ in `docs/decisions.md` |
+| D12 ER diagram | ✅ in `docs/decisions.md` |
+| All 7 design principles + 5 UX rules used; ISO 25010 in every record | 🟡 coverage table in `docs/decisions.md`; the 5 UX rules still need confirming (open question 2) |
+| Break-it tests with screenshots | 🟡 review + fixes + automated tests done (`docs/break-it.md`); phone round B1–B16 and screenshots pending (`docs/screenshots.md`) |
 | Reflection (decisions that held up, ISO 9241-210, what testing could not show) | ⬜ Ammar |
 
 ## Tests
@@ -88,9 +88,13 @@ Claude cannot run the app on a phone or simulator (no Xcode on this Mac); every 
 | iOS + Android bundles build | `npx expo export` | Claude | ✅ |
 | SDK / Expo Go compatibility | `npx expo-doctor` | Claude | ✅ 20/20 |
 | Contrast of all theme pairs | `node scripts/contrast.mjs` | Claude | ✅ all text ≥ 7:1, borders ≥ 3:1 |
-| Everything on the phone (search, detail, save, restart, offline, settings, font, TalkBack) | Expo Go | Ammar | ⬜ |
+| Main flow: search, load more, detail, full screen, save/remove/undo, High contrast, Data saver, restart, offline, largest font | Expo Go | Ammar | ✅ passed, 2026-12-12 (`before-test`) |
+| Search hook break-it logic: fast typing, stale requests, 5× Load more, punctuation, no results, 403, restore + auto-retry, clear | `npm test` | Claude | ✅ pass (verified the tests fail when fixes are reverted) |
+| Odd inputs against the real API (`" ' \\ % * &&& <script> emoji`, 400 chars) | curl | Claude | ✅ led to fixes F1, F2 |
+| Break-it round B1–B16 on the phone | Expo Go | Ammar | ⬜ |
 
 ## Log
 - 2026-12-10 — Expo blank-typescript project created and committed; public GitHub repo created and pushed.
 - 2026-12-10 — Sketches (design/), PROJECT_STATUS.md and draft user material added.
 - 2026-12-10 — API layer + tests, SQLite/Drizzle data layer, hooks, components, all five screens, README. Waiting for the first phone run.
+- 2026-12-12 — Ammar: main flow passed on the phone. Tag `before-test` on `c900a96`. Break-it review: 7 problems fixed (F1–F7), hook tests added, SDK 58 patch updates. Decision records, break-it doc and screenshot list written.
