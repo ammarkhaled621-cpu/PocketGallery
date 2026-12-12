@@ -5,7 +5,7 @@ Legend: ✅ done and verified · 🟡 in progress / built but not yet verified o
 "Verified" names how: **tsc/lint/unit test** (run by Claude) or **phone** (run by Ammar in Expo Go).
 
 ## Environment
-- Expo SDK **58** (`expo ~58.1.2`), React Native 0.88.2, React 19.3, TypeScript 6.0, Node 26.15 (Homebrew).
+- Expo SDK **58** (`expo ~58.1.3`), React Native 0.88.2, React 19.3, TypeScript 6.0, Node 26.15 (Homebrew).
 - Runs in **Expo Go** (no custom native code, no web support).
 - Repo: https://github.com/ammarkhaled621-cpu/PocketGallery (public).
 
@@ -19,8 +19,9 @@ Legend: ✅ done and verified · 🟡 in progress / built but not yet verified o
    mystery-meat navigation (no icon without a word)*, *real-world navigation / conventions*,
    *feedback / silence is the wrong feedback*. **Ammar: confirm the official list from the course material.**
 3. **Step 6 "comparison of two versions"** (slide 5) and "Mark one record as the decision you compare
-   in step 6" (slide 21): step 6 on slide 23 does not describe the comparison. Planned: compare the
-   sketch with the built app for one record (e.g. D4 or E2) and/or before-test vs v1-final.
+   in step 6" (slide 21): step 6 on slide 23 does not describe the comparison. Chosen: **D9**, the same
+   `<script>` search in `before-test` and the final version (screenshots V1, V2). Slide 18 also suggests
+   comparing the sketches with the finished app; the report can do both.
 4. **`npm run reset-project`** (slide 16): this script exists only in the default Expo template. The
    project was created with `--template blank-typescript`, which is already empty, so the first
    commit is an empty Expo project without running it.
@@ -31,45 +32,45 @@ Legend: ✅ done and verified · 🟡 in progress / built but not yet verified o
 | Public repo, first commit = empty Expo project | ✅ `a42a40c Initial commit`, repo public (verified with `gh repo view`) |
 | `design/` sketches committed before screen code | ✅ `640f248` sketches; first screen code in `ea51bed` (verified with `git log`) |
 | README: how to run + Expo SDK version | ✅ README.md (SDK 58, Node versions from `expo` package engines) |
-| ≥ 8 commits with clear messages | ✅ 12 as of 2026-12-12 docs commit; count with `git rev-list --count main` |
+| ≥ 8 commits with clear messages | ✅ more than 8 (13 before this update); count with `git rev-list --count main` |
 | Tag `before-test` | ✅ on `c900a96` (the version Ammar tested), pushed; verified with `git ls-remote --tags` |
-| Tag `v1-final` | ⬜ only after the phone break-it tests pass and screenshots are in |
+| Tag `v1-final` | ⬜ phone break-it tests passed; waiting for screenshots, final checks and Ammar's go-ahead |
 | No fetch / no SQL in screen files | ✅ grep of `src/screens/` finds no fetch, drizzle, db or SQL (re-check before each tag) |
 
 ## Requirements C1–C8 (slide 10)
-Phone status: main flow passed on Ammar's phone on 2026-12-12 (`before-test` version). Break-it fixes after that (F1–F7) still need the phone round.
+Phone status: main flow passed on Ammar's phone (`before-test`), and break-it B1–B16 passed on the current `main` with fixes F1–F7 (both 2026-12-12, reported by Ammar). ✅ = code checks by Claude + phone test by Ammar.
 
 | # | Requirement | Status | Where |
 |---|---|---|---|
-| C1 | Search: picture, title, artist; load more | 🟡 | `screens/SearchScreen.tsx`, `hooks/useArtworkSearch.ts`, `components/ArtworkCard.tsx` |
-| C2 | Detail: big picture, all facts, missing facts hidden | 🟡 | `screens/ArtworkDetailScreen.tsx`, `api/museum.ts` (`toDetail` keeps only facts with a value; unit-tested) |
-| C3 | Saved works: SQLite + Drizzle, survive restart, open offline | 🟡 | `db/schema.ts`, `db/savedRepo.ts`, `db/imageFiles.ts`, `hooks/useSavedArtworks.ts`, `screens/SavedScreen.tsx` |
-| C4 | Loading / empty / error / success everywhere; no raw errors, no crashes | 🟡 | `components/StatusView.tsx`, `hooks/errorMessages.ts`, `hooks/useToast.tsx` |
-| C5 | High contrast + Data saver as control → state → style, saved in DB | 🟡 | control `screens/SettingsScreen.tsx` → state `hooks/useSettings.tsx` → style `theme/theme.ts` + `useTheme()`; stored in `settings` table |
+| C1 | Search: picture, title, artist; load more | ✅ | `screens/SearchScreen.tsx`, `hooks/useArtworkSearch.ts`, `components/ArtworkCard.tsx` |
+| C2 | Detail: big picture, all facts, missing facts hidden | ✅ | `screens/ArtworkDetailScreen.tsx`, `api/museum.ts` (`toDetail` keeps only facts with a value; unit-tested) |
+| C3 | Saved works: SQLite + Drizzle, survive restart, open offline | ✅ | `db/schema.ts`, `db/savedRepo.ts`, `db/imageFiles.ts`, `hooks/useSavedArtworks.ts`, `screens/SavedScreen.tsx` |
+| C4 | Loading / empty / error / success everywhere; no raw errors, no crashes | ✅ | `components/StatusView.tsx`, `hooks/errorMessages.ts`, `hooks/useToast.tsx` |
+| C5 | High contrast + Data saver as control → state → style, saved in DB | ✅ | control `screens/SettingsScreen.tsx` → state `hooks/useSettings.tsx` → style `theme/theme.ts` + `useTheme()`; stored in `settings` table |
 | C6 | screens / components / hooks / api / db folders; no fetch/SQL in screens | ✅ | folder layout under `src/`; grep check above |
-| C7 | Labels on pictures + icon buttons; big buttons; contrast; largest font | 🟡 | `components/labels.ts`, 56 dp min touch, contrast ✅ (`node scripts/contrast.mjs`: all text ≥ 7:1); largest font **needs phone test** |
-| C8 | Page size, debounce/button, cancel old requests, data source shown | 🟡 | `PAGE_SIZE = 20`, 600 ms debounce + Search key, `AbortController` (cancel unit-tested), `DataSourceNote` on every screen |
+| C7 | Labels on pictures + icon buttons; big buttons; contrast; largest font | ✅ | `components/labels.ts`, 56 dp min touch, contrast ✅ (`node scripts/contrast.mjs`: all text ≥ 7:1); largest font passed on the phone (B10–B14) |
+| C8 | Page size, debounce/button, cancel old requests, data source shown | ✅ | `PAGE_SIZE = 20`, 600 ms debounce + Search key, `AbortController` (cancel unit-tested), `DataSourceNote` on every screen |
 
 ## Persona features (slides 7–9)
 | Persona | Feature | Status | Where |
 |---|---|---|---|
-| Raili | Comfort view (picture full screen) | 🟡 | `screens/ComfortViewScreen.tsx` (tap picture or "View full screen") |
-| Raili | High contrast | 🟡 | `theme/theme.ts` `highContrastTheme` |
-| Raili | Main task works at largest font + screen reader | 🟡 | no fixed heights, labels/roles on all controls; **needs phone test with TalkBack** |
-| Mikko | Data saver (list pictures load only on tap) | 🟡 | `components/ArtworkImage.tsx` `deferred`, `ArtworkCard` "Load picture" a11y action |
-| Mikko | Continue: app opens at the last search after restart | 🟡 | `settings.last_query`, `useArtworkSearch` initial query |
-| Mikko | Saved works open without network | 🟡 | picture copied to `Documents/saved-images/`, detail JSON stored, `useArtworkDetail` falls back to saved copy |
+| Raili | Comfort view (picture full screen) | ✅ | `screens/ComfortViewScreen.tsx` (tap picture or "View full screen") |
+| Raili | High contrast | ✅ | `theme/theme.ts` `highContrastTheme` |
+| Raili | Main task works at largest font + screen reader | ✅ | no fixed heights, labels/roles on all controls; TalkBack + largest font passed on the phone (B10–B16) |
+| Mikko | Data saver (list pictures load only on tap) | ✅ | `components/ArtworkImage.tsx` `deferred`, `ArtworkCard` "Load picture" a11y action |
+| Mikko | Continue: app opens at the last search after restart | ✅ | `settings.last_query`, `useArtworkSearch` initial query |
+| Mikko | Saved works open without network | ✅ | picture copied to `Documents/saved-images/`, detail JSON stored, `useArtworkDetail` falls back to saved copy |
 
 ## Report material (Ammar writes the PDF; drafts live in `docs/`)
 | Item | Status |
 |---|---|
 | Personas in own words, scenarios, Mermaid journey ≥ 6 steps, 3 test tasks | 🟡 draft in `docs/users.md`; personas must be rewritten in Ammar's own words |
 | 3 digital sketches with first decisions | ✅ `design/` |
-| Decision records D1–D13, E1–E3 (7 fields each) | 🟡 `docs/decisions.md`: all 16 × 7 fields; every Code reference checked to exist; Evidence still needs screenshots (marked "to take") |
+| Decision records D1–D13, E1–E3 (7 fields each) | 🟡 `docs/decisions.md`: all 16 × 7 fields; every Code reference checked to exist; phone results filled in; Evidence still needs screenshots (marked "to add") and T1–T3 measurements ("to measure") |
 | D8 state table + Mermaid state diagram | ✅ in `docs/decisions.md` |
 | D12 ER diagram | ✅ in `docs/decisions.md` |
 | All 7 design principles + 5 UX rules used; ISO 25010 in every record | 🟡 coverage table in `docs/decisions.md`; the 5 UX rules still need confirming (open question 2) |
-| Break-it tests with screenshots | 🟡 review + fixes + automated tests done (`docs/break-it.md`); phone round B1–B16 and screenshots pending (`docs/screenshots.md`) |
+| Break-it tests with screenshots | 🟡 review, fixes F1–F7, automated tests and phone round B1–B16 (16/16 passed) done in `docs/break-it.md`; **screenshots not in the repo yet** (`docs/screenshots.md`) |
 | Reflection (decisions that held up, ISO 9241-210, what testing could not show) | ⬜ Ammar |
 
 ## Tests
@@ -91,10 +92,13 @@ Claude cannot run the app on a phone or simulator (no Xcode on this Mac); every 
 | Main flow: search, load more, detail, full screen, save/remove/undo, High contrast, Data saver, restart, offline, largest font | Expo Go | Ammar | ✅ passed, 2026-12-12 (`before-test`) |
 | Search hook break-it logic: fast typing, stale requests, 5× Load more, punctuation, no results, 403, restore + auto-retry, clear | `npm test` | Claude | ✅ pass (verified the tests fail when fixes are reverted) |
 | Odd inputs against the real API (`" ' \\ % * &&& <script> emoji`, 400 chars) | curl | Claude | ✅ led to fixes F1, F2 |
-| Break-it round B1–B16 on the phone | Expo Go | Ammar | ⬜ |
+| Break-it round B1–B16 on the phone | Expo Go | Ammar | ✅ 16/16 passed, 2026-12-12 (current `main`) |
+| Test tasks T1–T3 with taps and time | Expo Go | Ammar | ⬜ not measured yet |
+| V1: `<script>` on `before-test` | Expo Go | Ammar | ⬜ |
 
 ## Log
 - 2026-12-10 — Expo blank-typescript project created and committed; public GitHub repo created and pushed.
 - 2026-12-10 — Sketches (design/), PROJECT_STATUS.md and draft user material added.
 - 2026-12-10 — API layer + tests, SQLite/Drizzle data layer, hooks, components, all five screens, README. Waiting for the first phone run.
 - 2026-12-12 — Ammar: main flow passed on the phone. Tag `before-test` on `c900a96`. Break-it review: 7 problems fixed (F1–F7), hook tests added, SDK 58 patch updates. Decision records, break-it doc and screenshot list written.
+- 2026-12-12 — Ammar: break-it round B1–B16 passed on the phone (16/16, no crash, no raw error). Docs updated; no app code changed. Remaining: screenshots, T1–T3 measurements, V1, report, then `v1-final`.

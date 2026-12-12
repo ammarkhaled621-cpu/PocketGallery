@@ -2,9 +2,9 @@
 
 > **Draft for the report.** Each record has the seven fields from slide 20. The **Code** field names
 > files and functions that exist in the repository (checked against `main`, 2026-12-12). The **Evidence**
-> field names automated tests that were run, plus screenshot IDs from `docs/screenshots.md` that Ammar
-> still has to take. A record counts only when its evidence is real, so replace each "(to take)" with
-> the actual screenshot and anything you measured.
+> field names automated tests that were run, phone tests Ammar reported as passed, and screenshot IDs
+> from `docs/screenshots.md`. A record counts only when its evidence is real, so before the report put
+> the actual screenshot in place of each "to add" and the measured taps/time in place of each "to measure".
 >
 > **Compared record for step 6: D9** (the `before-test` and `v1-final` versions behave differently;
 > screenshots V1 and V2).
@@ -40,7 +40,7 @@ Theory used, from the course slides:
   field sits at the top, which is the hardest place for Mikko's thumb to reach.
 - **Code:** `src/navigation/AppNavigator.tsx` (`Tabs`, `TAB_ICONS`, `AppNavigator`),
   `src/components/Common.tsx` (`BackButton`).
-- **Evidence:** S2, S5, S9, S12 (to take); B10 (tab labels at the largest font, to take).
+- **Evidence:** B10 (tab labels readable at the largest font) passed on Ammar's phone 2026-12-12; screenshots S2, S5, S9, S12, B10 to add.
 
 ## D2 When search runs: after a pause, or on a button
 - **Need:** Mikko wants quick browsing without wasting data. Raili types slowly (journey step 2).
@@ -57,7 +57,7 @@ Theory used, from the course slides:
 - **Code:** `src/hooks/useArtworkSearch.ts` (`SEARCH_DEBOUNCE_MS`, `run`, `submit`, `meaningfulLength`),
   `src/hooks/useDebouncedValue.ts`.
 - **Evidence:** tests "fast typing sends one request, for the final word only", "a new search cancels
-  the old one", "punctuation-only input…" (`npm test`, pass); B6 (to take).
+  the old one", "punctuation-only input…" (`npm test`, pass); B6 passed on Ammar's phone 2026-12-12 (screenshot to add).
 
 ## D3 Results: list or grid, what each item shows
 - **Need:** Raili needs big pictures and big text. Mikko scrolls with his thumb (journey step 4).
@@ -71,7 +71,7 @@ Theory used, from the course slides:
 - **Cost:** only one or two works fit on the screen, so Mikko scrolls more than with a grid.
 - **Code:** `src/components/ArtworkCard.tsx`, `src/screens/SearchScreen.tsx` (`FlatList`),
   `src/components/labels.ts` (`artistText`).
-- **Evidence:** S2, S14 (to take); B8 (very long titles wrap, to take).
+- **Evidence:** B8 (very long titles wrap) passed on Ammar's phone 2026-12-12; screenshots S2, S14, B8 to add.
 
 ## D4 Page size and how more results load
 - **Need:** Mikko's small data plan and patchy connection (journey step 4).
@@ -87,8 +87,8 @@ Theory used, from the course slides:
 - **Code:** `src/api/museum.ts` (`PAGE_SIZE`, `searchUrl`), `src/hooks/useArtworkSearch.ts` (`loadMore`,
   `hasMore`), `src/screens/SearchScreen.tsx` (footer).
 - **Evidence:** `searchUrl` test "always sends limit…"; live test "searches cat and pages with skip" (no
-  repeated ids between pages); test "tapping Load more five times fast loads one page"; S3, S4, B15 (to
-  take).
+  repeated ids between pages); test "tapping Load more five times fast loads one page"; B15 (counter says 40) passed on Ammar's phone 2026-12-12;
+  screenshots S3, S4, B15 to add.
 
 ## D5 Detail screen: order of information, missing data
 - **Need:** Raili wants to see the picture big and read about the work (journey steps 5–6). The data is
@@ -105,7 +105,7 @@ Theory used, from the course slides:
   few facts gives a short page.
 - **Code:** `src/api/museum.ts` (`toDetail`, `cleanText`, `cleanLine`),
   `src/screens/ArtworkDetailScreen.tsx`.
-- **Evidence:** test "keeps only facts that exist and strips HTML" (pass); S5, S6 (to take).
+- **Evidence:** test "keeps only facts that exist and strips HTML" (pass); screenshots S5, S6 to add.
 
 ## D6 Save and remove: how the controls look; undo or confirm
 - **Need:** Raili saves favourites and dislikes icons without words. Mikko taps with one thumb on a
@@ -124,8 +124,8 @@ Theory used, from the course slides:
 - **Code:** `src/components/AppButton.tsx`, `src/screens/ArtworkDetailScreen.tsx` (Save button),
   `src/screens/SavedScreen.tsx` (Remove), `src/hooks/useSavedArtworks.ts` (`useRemoveWithUndo`,
   `useSavedArtwork`), `src/hooks/useToast.tsx` (`UNDO_TIME_MS`).
-- **Evidence:** S5, S8, S10 (to take); main-flow test "save / remove / undo", passed on Ammar's phone
-  (2026-12-12); B15 (fast taps, to take).
+- **Evidence:** main-flow test "save / remove / undo" and B15 (fast taps, one "Saved" bar) passed on Ammar's phone 2026-12-12;
+  screenshots S5, S8, S10, B15 to add.
 
 ## D7 Visual style: colours, text sizes, spacing (theme file)
 - **Need:** Raili: "grey text on white", tiny buttons. Everyone: a calm museum feel.
@@ -140,7 +140,7 @@ Theory used, from the course slides:
 - **Code:** `src/theme/theme.ts` (`standardTheme`, `highContrastTheme`), `src/hooks/useSettings.tsx`
   (`useTheme`).
 - **Evidence:** `node scripts/contrast.mjs`: every text pair from 8.7:1 to 21:1, borders 4.3:1 (run
-  2026-12-12); S2, S14 (to take).
+  2026-12-12); screenshots S2, S14 to add.
 
 ## D8 Feedback for every action (state table and diagram)
 - **Need:** Mikko dislikes endless spinners and silence; Raili needs to know what is happening (all
@@ -156,7 +156,7 @@ Theory used, from the course slides:
 - **Code:** `src/components/StatusView.tsx`, `src/hooks/useToast.tsx`, `src/components/Toast.tsx`,
   `src/hooks/useArtworkSearch.ts` (`SearchStatus`, `MoreStatus`), `src/hooks/useArtworkDetail.ts`
   (`DetailStatus`).
-- **Evidence:** S1, S4, S8, S10, S11, B1, B5 (to take); hook tests (pass).
+- **Evidence:** hook tests (pass); B1, B5 passed on Ammar's phone 2026-12-12; screenshots S1, S4, S8, S10, S11, B1, B5 to add.
 
 ### State table
 
@@ -222,11 +222,11 @@ stateDiagram-v2
   (`ApiErrorKind`), `src/hooks/errorMessages.ts` (`friendlyError`), `src/hooks/useArtworkSearch.ts`
   (auto-retry).
 - **Evidence:** tests: offline, HTTP 500, bad JSON, 404, timeout, abort, refused, auto-retry (all pass);
-  B1, B4, B7 (to take).
+  B1, B4, B7 passed on Ammar's phone 2026-12-12; screenshots B1, B4, B7, V1, V2 to add.
 - **Comparison of two versions:** in `before-test`, searching `<script>` (the firewall answers 403)
   showed "The museum could not answer – a problem on the museum's side, not yours". That is wrong, because
   the cause is the search text. In `v1-final` (fix F2, commit `60c5819`) it shows "The museum could not
-  search for this – Some characters are not accepted. Try plain words". Screenshots V1 and V2 (to take).
+  search for this – Some characters are not accepted. Try plain words". Screenshot V1 still to take on `before-test`; V2 = B7 (to add).
 
 ## D10 Accessibility: screen reader texts, button and font sizes
 - **Need:** Raili uses the largest font and sometimes TalkBack. The API gives no alt text for pictures.
@@ -243,7 +243,8 @@ stateDiagram-v2
   `src/components/ArtworkCard.tsx` (`accessibilityActions`), `src/screens/SettingsScreen.tsx`
   (`accessibilityRole="switch"`), `src/hooks/useToast.tsx` (`announceForAccessibility`),
   `src/theme/theme.ts` (`minTouch`).
-- **Evidence:** main-flow largest-font test passed on Ammar's phone (2026-12-12); B10–B14, B16 (to take).
+- **Evidence:** main-flow largest-font test and B10–B14 (largest font), B16 (TalkBack) passed on Ammar's phone 2026-12-12;
+  screenshots B10–B14, B16a, B16b to add.
 
 ## D11 Settings: where they are, and their defaults
 - **Need:** Raili's High contrast and Mikko's Data saver must be easy to find, easy to understand, and
@@ -261,8 +262,8 @@ stateDiagram-v2
 - **Code:** `src/screens/SettingsScreen.tsx` (`SettingRow`), `src/hooks/useSettings.tsx`
   (`SettingsProvider`, `useTheme`), `src/db/settingsRepo.ts` (`DEFAULT_SETTINGS`, `updateSettings`),
   `src/db/schema.ts` (`settings`).
-- **Evidence:** main-flow test "settings kept after restart" passed on Ammar's phone (2026-12-12); S12,
-  S13 (to take).
+- **Evidence:** main-flow test "settings kept after restart" passed on Ammar's phone (2026-12-12); screenshots
+  S12, S13 to add.
 
 ## D12 What is stored, what is fetched, old data (ER diagram)
 - **Need:** Mikko's saved works must open without a network and survive a restart. Settings and the last
@@ -282,8 +283,8 @@ stateDiagram-v2
 - **Code:** `src/db/schema.ts`, `src/db/savedRepo.ts`, `src/db/imageFiles.ts` (`storeImageForOffline`,
   `cleanupOrphanImages`), `src/db/migrations/0000_init.sql`, `src/hooks/useArtworkDetail.ts` (saved copy
   first).
-- **Evidence:** test "saved row mapping" (pass); main-flow offline test passed on Ammar's phone
-  (2026-12-12); B2, B3 (to take).
+- **Evidence:** test "saved row mapping" (pass); main-flow offline test and B2, B3 (airplane mode)
+  passed on Ammar's phone 2026-12-12; screenshots B2, B3 to add.
 
 ```mermaid
 erDiagram
@@ -342,8 +343,7 @@ on the phone, not a table.
   version, to save data.
 - **Code:** `src/screens/ComfortViewScreen.tsx`, `src/screens/ArtworkDetailScreen.tsx`
   (`openComfortView`), `src/components/AppButton.tsx` (`onDark`).
-- **Evidence:** main-flow "full-screen view" passed on Ammar's phone (2026-12-12); S7, test task T1 (to
-  take).
+- **Evidence:** main-flow "full-screen view" passed on Ammar's phone (2026-12-12); screenshot S7 to add; test task T1 (taps, time) to measure.
 
 ## E2 Mikko: Data saver
 - **Need:** a small data plan that runs out quickly (journey step 4).
@@ -360,7 +360,7 @@ on the phone, not a table.
 - **Code:** `src/components/ArtworkImage.tsx` (`deferred`, `getCachePathAsync`),
   `src/components/ArtworkCard.tsx` (`loadRequested`, "Load picture" action), `src/screens/SavedScreen.tsx`
   (no tap needed for local files).
-- **Evidence:** main-flow "Data Saver" passed on Ammar's phone (2026-12-12); S16, test task T2 (to take).
+- **Evidence:** main-flow "Data Saver" passed on Ammar's phone (2026-12-12); screenshot S16 to add; test task T2 (taps, time) to measure.
 
 ## E3 Mikko: Continue where he left off
 - **Need:** Mikko dislikes apps that forget where he was (journey step 1).
@@ -376,7 +376,8 @@ on the phone, not a table.
 - **Code:** `src/hooks/useArtworkSearch.ts` (initial `query` from `settings.lastQuery`, `setLastQuery`,
   auto-retry), `src/hooks/useSettings.tsx`, `src/db/schema.ts` (`last_query`).
 - **Evidence:** test "restores the last search and retries by itself…" (pass); main-flow "persistence
-  after restart" passed on Ammar's phone (2026-12-12); B3, B4, test task T3 (to take).
+  after restart" passed on Ammar's phone (2026-12-12); B3, B4 passed on Ammar's phone 2026-12-12; screenshots B3, B4 to add; test task T3
+  (taps, time) to measure.
 
 ---
 

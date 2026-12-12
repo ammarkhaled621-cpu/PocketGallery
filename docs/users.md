@@ -32,7 +32,7 @@ hand while standing.
 **Raili.** On a Sunday evening Raili wants to see cat paintings, like the one she saw on a trip to
 China. She opens Pocket Gallery, taps the search field and types "cat". The results appear as large
 cards with the title in big letters. TalkBack reads "Cat and Butterfly, by Min Zhen". She opens it,
-taps "Full screen", and the picture fills the screen. She closes it and taps the big "Save" button so
+taps "View full screen", and the picture fills the screen. She closes it and taps the big "Save" button so
 she can find it again tomorrow.
 
 **Mikko.** On the bus, Mikko has Data saver on. He searches "bird". The list shows titles and artists

@@ -8,8 +8,9 @@ The tests were done in two parts, kept apart here:
 1. **Code and logic review plus automated tests** (Claude, 2026-12-12). Each case was traced through the
    code, odd inputs were sent to the real museum API, and the logic was covered with unit tests. That
    review found 7 problems, which are fixed in commits `60c5819` and `33c906d` (after the `before-test` tag).
-2. **On the phone** (Ammar, Expo Go). Screenshot IDs refer to `docs/screenshots.md`. **The phone results
-   below still need to be filled in.**
+2. **On the phone** (Ammar, Expo Go, current `main` with fixes F1–F7). Ammar reported on 2026-12-12 that
+   all 16 cases B1–B16 **passed**: no crash, no raw error text. Screenshot IDs refer to
+   `docs/screenshots.md`; the screenshot files are not in the repository yet (`docs/screenshots/`).
 
 ## Before break-it: main flow on the phone
 
@@ -56,24 +57,33 @@ Checked and **not** a problem:
 | `npx expo-doctor` | 20 / 20 |
 | `node scripts/contrast.mjs` | every text pair ≥ 7:1 in both themes, borders ≥ 3:1 |
 
-## Phone results (Ammar fills in)
+## Phone results
 
-Run on the current `main` version. Expected = what the code is built to do.
+Run by Ammar in Expo Go on the current `main` version (with fixes F1–F7). Expected = what the code is
+built to do. Result = as reported by Ammar on 2026-12-12; no case needed a further fix.
 
-| ID | Case | Expected | What happened | Crash / raw error? |
-|---|---|---|---|---|
-| B1 | Airplane mode, search | "No internet connection" + Try again + Open saved works; banner | | |
-| B2 | Airplane mode, saved work | Picture and facts from the phone, "Showing your saved copy" | | |
-| B3 | Airplane mode, restart | Last search in the field, offline message | | |
-| B4 | Network back | Results appear without a tap | | |
-| B5 | No results `zzqqxx` | "No artworks found for…" + Clear search | | |
-| B6 | `&&&` | "Type at least 2 letters", no request | | |
-| B7 | `<script>` | "The museum could not search for this" | | |
-| B8 | Long title list (`page from`, Load more) | Whole title wraps, nothing cut, "Artist unknown" where missing | | |
-| B9 | Long title detail + Saved bar | Title wraps; bar shows a shortened title | | |
-| B10–B13 | Largest font | Nothing cut off, every button reachable, tab labels readable | | |
-| B14 | Largest font, Undo bar | Bar above the tab bar | | |
-| B15 | Fast taps | 40 results after 5 taps; one "Saved" bar | | |
-| B16 | TalkBack | Card read as "title, artist, button"; picture read as "Picture of the artwork …" | | |
+| ID | Case | Expected | Result | Crash / raw error? | Screenshot |
+|---|---|---|---|---|---|
+| B1 | Airplane mode, search | "No internet connection" + Try again + Open saved works; banner | ✅ PASSED | No | B1: to add |
+| B2 | Airplane mode, saved work | Picture and facts from the phone, "Showing your saved copy" | ✅ PASSED | No | B2: to add |
+| B3 | Airplane mode, restart | Last search in the field, offline message | ✅ PASSED | No | B3: to add |
+| B4 | Network back | Results appear without a tap | ✅ PASSED | No | B4: to add |
+| B5 | No results `zzqqxx` | "No artworks found for…" + Clear search | ✅ PASSED | No | B5: to add |
+| B6 | `&&&` | "Type at least 2 letters", no request | ✅ PASSED | No | B6: to add |
+| B7 | `<script>` | "The museum could not search for this" | ✅ PASSED | No | B7: to add |
+| B8 | Long title list (`page from`, Load more) | Whole title wraps, nothing cut, "Artist unknown" where missing | ✅ PASSED | No | B8: to add |
+| B9 | Long title detail + Saved bar | Title wraps; bar shows a shortened title | ✅ PASSED | No | B9: to add |
+| B10 | Largest font, search | Nothing cut off, tab labels readable | ✅ PASSED | No | B10: to add |
+| B11 | Largest font, detail | Save button and facts reachable, nothing cut off | ✅ PASSED | No | B11: to add |
+| B12 | Largest font, settings | Both switches and labels readable and reachable | ✅ PASSED | No | B12: to add |
+| B13 | Largest font + High contrast | Nothing cut off, high-contrast colours | ✅ PASSED | No | B13: to add |
+| B14 | Largest font, Undo bar | Bar above the tab bar | ✅ PASSED | No | B14: to add |
+| B15 | Fast taps | 40 results after 5 taps; one "Saved" bar | ✅ PASSED | No | B15: to add |
+| B16 | TalkBack | Card read as "title, artist, button"; picture read as "Picture of the artwork …" | ✅ PASSED | No | B16a, B16b: to add |
 
-Anything that goes wrong here gets fixed before the `v1-final` tag.
+**Summary:** 16 / 16 passed on the phone; 0 crashes; 0 raw error messages; no new problems found, so no
+code changed after this round.
+
+**Evidence status:** the results above are Ammar's report. Slide 22 and report grade 3 ask for a
+screenshot of every case, so B1–B16 (B16 as B16a and B16b) still have to be added to
+`docs/screenshots/` and to the report.

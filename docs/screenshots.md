@@ -4,6 +4,21 @@ Take these on the **current `main` version** (after `git pull`, `npm install`, `
 `docs/screenshots/<ID>.png` (e.g. `docs/screenshots/S2.png`) so the decision records and break-it
 results can point to them. Android: Power + Volume down.
 
+## Status (2026-12-12)
+
+No screenshot files are in the repository yet (`docs/screenshots/` does not exist).
+
+| Group | Test done? | Screenshot |
+|---|---|---|
+| S1–S16 main flow | ✅ main flow passed on the phone (Ammar, 2026-12-12) | ⬜ 16 to add |
+| B1–B16 break-it | ✅ all 16 passed on the phone (Ammar, 2026-12-12) | ⬜ 17 to add (B16a, B16b) — **required for report grade 3** |
+| V1 `before-test`, `<script>` | ⬜ not run yet | ⬜ to take |
+| V2 current, `<script>` | ✅ same as B7 | ⬜ reuse B7 |
+| T1–T3 test tasks | ⬜ taps and time not measured yet | ⬜ 3 to take |
+
+If you already took the B screenshots during the break-it round, just copy them into
+`docs/screenshots/` with these names; there is no need to repeat the tests.
+
 Unless a line says otherwise: standard theme, Data saver **off**, normal font size, network **on**.
 
 ## Main flow and design (evidence for D1–D13)

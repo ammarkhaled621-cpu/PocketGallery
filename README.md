@@ -6,7 +6,7 @@ read the facts and save favourites that open without a network.
 
 Graded assignment for UI Programming, Savonia University of Applied Sciences (autumn 2026).
 
-**Expo SDK 58** (`expo ~58.1.2`), React Native 0.88, React 19.3, TypeScript 6.0. Runs in **Expo Go**.
+**Expo SDK 58** (`expo ~58.1.3`), React Native 0.88, React 19.3, TypeScript 6.0. Runs in **Expo Go**.
 
 ## Run the app
 
