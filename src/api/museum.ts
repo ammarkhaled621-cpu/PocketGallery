@@ -137,6 +137,7 @@ async function getJson(url: string, signal?: AbortSignal): Promise<unknown> {
       throw new ApiError('offline', e instanceof Error ? e.message : undefined);
     }
     if (response.status === 404) throw new ApiError('notFound');
+    if ([400, 403, 422].includes(response.status)) throw new ApiError('rejected', `HTTP ${response.status}`);
     if (!response.ok) throw new ApiError('server', `HTTP ${response.status}`);
     try {
       return await response.json();

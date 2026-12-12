@@ -29,6 +29,17 @@ export function friendlyError(kind: ApiErrorKind, what: 'search' | 'artwork' | '
         title: 'Artwork not found',
         message: 'The museum no longer has this artwork online. Go back and choose another one.',
       };
+    case 'rejected':
+      if (what !== 'artwork') {
+        return {
+          title: 'The museum could not search for this',
+          message: 'Some characters are not accepted. Try plain words, such as “cat” or “tree”.',
+        };
+      }
+      return {
+        title: 'The museum could not answer',
+        message: 'This is a problem on the museum’s side, not yours. Try again in a moment.',
+      };
     case 'server':
     case 'badData':
     default:

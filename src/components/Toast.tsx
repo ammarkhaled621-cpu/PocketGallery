@@ -1,21 +1,23 @@
 // components/Toast.tsx – the success / Undo bar shown above the tab bar (C4, D6).
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../hooks/useSettings';
 
 type Props = { message: string; actionLabel?: string; onAction?: () => void };
 
-/** Space kept free for the bottom tab bar, so the toast never covers it. */
-const TAB_BAR_ALLOWANCE = 72;
+/** Space kept free for the bottom tab bar, so the toast never covers it. The tab labels grow with
+ *  the phone's font size, so the space grows too (Raili uses the largest font). */
+const tabBarAllowance = (fontScale: number) => 56 + Math.ceil(16 * Math.max(1, fontScale));
 
 export function Toast({ message, actionLabel, onAction }: Props) {
   const t = useTheme();
   const insets = useSafeAreaInsets();
+  const { fontScale } = useWindowDimensions();
 
   return (
     <View
       pointerEvents="box-none"
-      style={[styles.wrap, { bottom: insets.bottom + TAB_BAR_ALLOWANCE, paddingHorizontal: t.space.m }]}
+      style={[styles.wrap, { bottom: insets.bottom + tabBarAllowance(fontScale), paddingHorizontal: t.space.m }]}
     >
       <View
         accessibilityLiveRegion="polite"

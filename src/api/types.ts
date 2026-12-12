@@ -35,6 +35,7 @@ export type SearchPage = {
  * - timeout: the museum did not answer in time
  * - server: the museum answered with an error (5xx, 4xx other than 404)
  * - notFound: the artwork does not exist (404)
+ * - rejected: the museum refused this request (400/403/422), e.g. its firewall blocks text like "<script>"
  * - badData: the answer was not the JSON we expected
  */
-export type ApiErrorKind = 'offline' | 'timeout' | 'server' | 'notFound' | 'badData';
+export type ApiErrorKind = 'offline' | 'timeout' | 'server' | 'notFound' | 'rejected' | 'badData';

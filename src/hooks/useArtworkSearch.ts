@@ -5,11 +5,17 @@ import { isAbortError, PAGE_SIZE, searchArtworks } from '../api/museum';
 import type { ApiErrorKind, ArtworkSummary } from '../api/types';
 import { errorKindOf } from './errorMessages';
 import { useDebouncedValue } from './useDebouncedValue';
+import { useIsOffline } from './useNetworkStatus';
 import { useSettings } from './useSettings';
 
 /** Search starts this long after the last key press (D2). */
 export const SEARCH_DEBOUNCE_MS = 600;
 export const MIN_QUERY_LENGTH = 2;
+
+/** Letters and digits only: "&&&" or "!!" would otherwise return the whole collection. */
+export function meaningfulLength(q: string): number {
+  return q.replace(/[\s!-\/:-@[-`{-~]/g, '').length;
+}
 
 export type SearchStatus = 'idle' | 'tooShort' | 'loading' | 'success' | 'empty' | 'error';
 export type MoreStatus = 'idle' | 'loading' | 'error';
@@ -63,7 +69,7 @@ export function useArtworkSearch() {
         setLastQuery('');
         return;
       }
-      if (q.length < MIN_QUERY_LENGTH) {
+      if (meaningfulLength(q) < MIN_QUERY_LENGTH) {
         setState({ ...initialState, status: 'tooShort' });
         return;
       }
@@ -106,6 +112,17 @@ export function useArtworkSearch() {
 
   /** "Try again" after an error. */
   const retry = useCallback(() => run(query, true), [query, run]);
+
+  // Mikko on the bus: when the connection comes back after a network error, search again by itself.
+  const offline = useIsOffline();
+  const wasOffline = useRef(offline);
+  useEffect(() => {
+    const cameBack = wasOffline.current && !offline;
+    wasOffline.current = offline;
+    if (cameBack && state.status === 'error' && (state.errorKind === 'offline' || state.errorKind === 'timeout')) {
+      retry();
+    }
+  }, [offline, state.status, state.errorKind, retry]);
 
   const clear = useCallback(() => {
     setQuery('');

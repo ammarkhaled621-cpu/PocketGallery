@@ -2,8 +2,10 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import type { ArtworkDetail, ArtworkSummary } from '../api/types';
-import { deleteStoredImage, localImageUri, storeImageForOffline } from '../db/imageFiles';
+import { shortTitle } from '../components/labels';
+import { deleteStoredImage, localImageUri, storedImageFileFor, storeImageForOffline } from '../db/imageFiles';
 import {
+  getSaved,
   removeSaved,
   restoreSaved,
   rowToSummary,
@@ -16,26 +18,42 @@ import { useToast } from './useToast';
 
 export type SavedItem = ArtworkSummary & { localImageUri: string | null; savedAt: number };
 
-/** Shared remove-with-Undo: the picture file is only deleted when the Undo time is over. */
+/**
+ * Shared remove-with-Undo (D6). The picture file is deleted only when the Undo time is over and the
+ * work has not been saved again in the meantime. Repeated fast taps on Remove are ignored.
+ */
 function useRemoveWithUndo() {
   const toast = useToast();
+  const inFlight = useRef(new Set<number>());
   return useCallback(
     async (id: number, title: string): Promise<boolean> => {
+      if (inFlight.current.has(id)) return false;
+      inFlight.current.add(id);
       try {
         const row = await removeSaved(id);
         if (!row) return true;
         toast({
-          message: `Removed “${title}” from saved works`,
+          message: `Removed “${shortTitle(title)}” from saved works`,
           actionLabel: 'Undo',
           onAction: () => {
-            restoreSaved(row).catch(() => toast({ message: 'Could not undo. Please save the artwork again.' }));
+            // The picture may have finished copying after the row was read: look for it by id.
+            const restored = { ...row, localImageFile: row.localImageFile ?? storedImageFileFor(id) };
+            restoreSaved(restored).catch(() => toast({ message: 'Could not undo. Please save the artwork again.' }));
           },
-          onExpire: () => deleteStoredImage(row.localImageFile),
+          onExpire: () => {
+            getSaved(id)
+              .then((again) => {
+                if (!again) deleteStoredImage(row.localImageFile ?? storedImageFileFor(id));
+              })
+              .catch(() => {});
+          },
         });
         return true;
       } catch {
         toast({ message: 'Could not remove the artwork. Please try again.' });
         return false;
+      } finally {
+        inFlight.current.delete(id);
       }
     },
     [toast],
@@ -76,7 +94,7 @@ export function useSavedArtwork(id: number) {
       setBusy(true);
       try {
         await saveArtwork(artwork, null);
-        toast({ message: `Saved “${artwork.title}”. It opens without a network too.` });
+        toast({ message: `Saved “${shortTitle(artwork.title)}”. It opens without a network too.` });
         // Keep a copy of the picture for offline use; the save itself is already done.
         storeImageForOffline(artwork.id, artwork.imageUrl)
           .then((file) => (file ? setLocalImage(artwork.id, file) : undefined))

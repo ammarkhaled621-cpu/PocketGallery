@@ -24,6 +24,12 @@ export function localImageUri(fileName: string | null | undefined): string | nul
   }
 }
 
+/** File name of the picture stored for an artwork, or null if there is none. */
+export function storedImageFileFor(artworkId: number): string | null {
+  const fileName = `${artworkId}.jpg`;
+  return localImageUri(fileName) ? fileName : null;
+}
+
 /**
  * Stores the picture for an artwork and returns the stored file name, or null if it could not be stored.
  * First copies the picture expo-image already has in its cache (no extra data use);
