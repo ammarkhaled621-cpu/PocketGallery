@@ -1,4 +1,4 @@
-import { ApiError, cleanText, getArtwork, isAbortError, PAGE_SIZE, searchArtworks, searchUrl } from '../museum';
+import { ApiError, cleanLine, cleanText, getArtwork, isAbortError, PAGE_SIZE, searchArtworks, searchUrl } from '../museum';
 
 const fetchMock = jest.fn();
 beforeEach(() => {
@@ -139,6 +139,12 @@ describe('getArtwork', () => {
   it('maps 404 to notFound', async () => {
     fetchMock.mockResolvedValue(jsonResponse({ detail: 'Not found' }, 404));
     await expect(getArtwork(999999999)).rejects.toMatchObject({ kind: 'notFound' });
+  });
+});
+
+describe('cleanLine', () => {
+  it('turns line breaks in titles into single spaces (real data: artwork 170823)', () => {
+    expect(cleanLine('Persian\nmasnavis:  Yusuf')).toBe('Persian masnavis: Yusuf');
   });
 });
 

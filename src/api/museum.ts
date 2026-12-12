@@ -65,6 +65,12 @@ export function cleanText(value: unknown): string | null {
   return text.length > 0 ? text : null;
 }
 
+/** Titles and names are one line: line breaks inside them (they exist in the data) become spaces. */
+export function cleanLine(value: unknown): string | null {
+  const text = cleanText(value);
+  return text ? text.replace(/\s+/g, ' ') : null;
+}
+
 function aspectRatio(img: ApiImage | null | undefined): number | null {
   // The API gives width and height as text, so turn them into numbers.
   const w = Number(img?.width);
@@ -76,8 +82,8 @@ function toSummary(a: ApiArtwork): ArtworkSummary {
   const web = a.images?.web;
   return {
     id: a.id,
-    title: cleanText(a.title) ?? 'Untitled',
-    creator: cleanText(a.creators?.[0]?.description),
+    title: cleanLine(a.title) ?? 'Untitled',
+    creator: cleanLine(a.creators?.[0]?.description),
     imageUrl: typeof web?.url === 'string' && web.url.length > 0 ? web.url : null,
     imageAspectRatio: aspectRatio(web),
   };
