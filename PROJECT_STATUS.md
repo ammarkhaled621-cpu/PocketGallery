@@ -34,11 +34,11 @@ Legend: ✅ done and verified · 🟡 in progress / built but not yet verified o
 | README: how to run + Expo SDK version | ✅ README.md (SDK 58, Node versions from `expo` package engines) |
 | ≥ 8 commits with clear messages | ✅ more than 8 (13 before this update); count with `git rev-list --count main` |
 | Tag `before-test` | ✅ on `c900a96` (the version Ammar tested), pushed; verified with `git ls-remote --tags` |
-| Tag `v1-final` | ⬜ waiting for P1 (tab labels at the largest font), repeated break-it screenshots, final checks and Ammar's go-ahead |
+| Tag `v1-final` | ⬜ waiting for the iPhone retest of P1 (tab labels at the largest font), repeated break-it screenshots, final checks and Ammar's go-ahead |
 | No fetch / no SQL in screen files | ✅ grep of `src/screens/` finds no fetch, drizzle, db or SQL (re-check before each tag) |
 
 ## Requirements C1–C8 (slide 10)
-Phone status: main flow passed on Ammar's phone (`before-test`), and Ammar reported B1–B15 as passed on an iPhone. The screenshots confirm 6 of them, and **B10 shows an open problem (P1: tab labels cut off at the largest font)**; see `docs/break-it.md`. ✅ = code checks by Claude + phone test by Ammar.
+Phone status: main flow passed on Ammar's phone (`before-test`), and Ammar reported B1–B15 as passed on an iPhone. The screenshots confirm 6 of them, and B10 showed problem P1 (tab labels cut off at the largest font), **fixed in code, iPhone retest pending**; see `docs/break-it.md`. ✅ = code checks by Claude + phone test by Ammar.
 
 | # | Requirement | Status | Where |
 |---|---|---|---|
@@ -48,7 +48,7 @@ Phone status: main flow passed on Ammar's phone (`before-test`), and Ammar repor
 | C4 | Loading / empty / error / success everywhere; no raw errors, no crashes | ✅ | `components/StatusView.tsx`, `hooks/errorMessages.ts`, `hooks/useToast.tsx` |
 | C5 | High contrast + Data saver as control → state → style, saved in DB | ✅ | control `screens/SettingsScreen.tsx` → state `hooks/useSettings.tsx` → style `theme/theme.ts` + `useTheme()`; stored in `settings` table |
 | C6 | screens / components / hooks / api / db folders; no fetch/SQL in screens | ✅ | folder layout under `src/`; grep check above |
-| C7 | Labels on pictures + icon buttons; big buttons; contrast; largest font | 🟡 | `components/labels.ts`, 56 dp min touch, contrast ✅ (`node scripts/contrast.mjs`: all text ≥ 7:1); **largest font: tab labels cut off (P1, open)**; B11–B14 to repeat at the largest font |
+| C7 | Labels on pictures + icon buttons; big buttons; contrast; largest font | 🟡 | `components/labels.ts`, 56 dp min touch, contrast ✅ (`node scripts/contrast.mjs`: all text ≥ 7:1); largest font: P1 (tab labels) **fixed in code, iPhone retest pending**; B10–B14 to repeat at the largest font |
 | C8 | Page size, debounce/button, cancel old requests, data source shown | ✅ | `PAGE_SIZE = 20`, 600 ms debounce + Search key, `AbortController` (cancel unit-tested), `DataSourceNote` on every screen |
 
 ## Persona features (slides 7–9)
@@ -56,7 +56,7 @@ Phone status: main flow passed on Ammar's phone (`before-test`), and Ammar repor
 |---|---|---|---|
 | Raili | Comfort view (picture full screen) | ✅ | `screens/ComfortViewScreen.tsx` (tap picture or "View full screen") |
 | Raili | High contrast | ✅ | `theme/theme.ts` `highContrastTheme` |
-| Raili | Main task works at largest font + screen reader | 🟡 | labels/roles on all controls; tab labels cut off at the largest font (P1, open); TalkBack **not tested** (no Android phone); iPhone VoiceOver reported successful by Ammar, as separate evidence |
+| Raili | Main task works at largest font + screen reader | 🟡 | labels/roles on all controls; tab labels at the largest font (P1) fixed in code, iPhone retest pending; TalkBack **not tested** (no Android phone); iPhone VoiceOver reported successful by Ammar, as separate evidence |
 | Mikko | Data saver (list pictures load only on tap) | ✅ | `components/ArtworkImage.tsx` `deferred`, `ArtworkCard` "Load picture" a11y action |
 | Mikko | Continue: app opens at the last search after restart | ✅ | `settings.last_query`, `useArtworkSearch` initial query |
 | Mikko | Saved works open without network | ✅ | picture copied to `Documents/saved-images/`, detail JSON stored, `useArtworkDetail` falls back to saved copy |
@@ -106,3 +106,4 @@ Claude cannot run the app on a phone or simulator (no Xcode on this Mac); every 
 - 2026-12-12 — 9 phone screenshots added, renamed to descriptive names (bytes unchanged) and mapped to S IDs in `docs/screenshots.md`; none shows a break-it case. The screenshots look like an iPhone, so the B16 screen reader was probably VoiceOver rather than TalkBack (Ammar to confirm).
 - 2026-12-13 — Ammar confirmed IMG_0271 was taken after tapping UNDO: renamed `S10b-undo-restored-saved-list.png` (bytes unchanged) and used as D6 evidence (main flow, not break-it).
 - 2026-12-13 — B1–B15 iPhone screenshots added and compared with the expected results. This corrects the 2026-12-12 entry "16/16 passed": 6 verified, 4 partial or unclear, 4 at the wrong font size, and B10 shows the tab labels cut off (P1, open). B16 corrected to not tested: the phone is an iPhone, so TalkBack could not be used; VoiceOver recorded separately. No app code changed.
+- 2026-12-13 — P1 fixed in code: the tab bar grows with the font and stacks its tabs when the words no longer fit; the Undo bar follows. 38/38 unit tests (16 new), tsc, lint, expo-doctor 20/20, iOS and Android bundles OK; rendered in Chrome at 9 font sizes in both themes. iPhone retest pending.

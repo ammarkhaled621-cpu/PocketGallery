@@ -11,6 +11,8 @@ import { ComfortViewScreen } from '../screens/ComfortViewScreen';
 import { SavedScreen } from '../screens/SavedScreen';
 import { SearchScreen } from '../screens/SearchScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
+import { AppTabBar } from './AppTabBar';
+import { LABEL_FONT_SIZE, TAB_ICON_SIZE } from './tabBarLayout';
 import type { RootStackParamList, TabParamList } from './types';
 
 const Tab = createBottomTabNavigator<TabParamList>();
@@ -26,15 +28,16 @@ function Tabs() {
   const t = useTheme();
   return (
     <Tab.Navigator
+      tabBar={(props) => <AppTabBar {...props} />}
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarIcon: ({ focused, color }) => (
-          <Ionicons name={TAB_ICONS[route.name][focused ? 0 : 1]} size={26} color={color} />
+          <Ionicons name={TAB_ICONS[route.name][focused ? 0 : 1]} size={TAB_ICON_SIZE} color={color} />
         ),
         tabBarActiveTintColor: t.colors.primary,
         tabBarInactiveTintColor: t.colors.textSecondary,
-        tabBarLabelStyle: { fontSize: t.font.small, fontWeight: '700' },
-        // Labels follow the phone's font size (Raili); checked at the largest size in the break-it tests.
+        tabBarLabelStyle: { fontSize: LABEL_FONT_SIZE, fontWeight: '700' },
+        // Labels follow the phone's font size (Raili); AppTabBar makes room for them.
         tabBarAllowFontScaling: true,
         tabBarStyle: {
           backgroundColor: t.colors.surface,

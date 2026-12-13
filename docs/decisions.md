@@ -38,13 +38,15 @@ Theory used, from the course slides:
 - **Why:** U1, real-world conventions: the bottom tab bar is the standard pattern on both platforms. U2,
   no mystery meat: every tab and the back button has a word. Proximity and space: three big targets
   within thumb reach. ISO 25010: *appropriateness recognizability* and *operability*.
-- **Cost:** the tab bar always takes a strip at the bottom of every main screen. Its height is fixed, so the labels are
-  cut off at the largest font (open problem P1 in `docs/break-it.md`). The search
+- **Cost:** the tab bar always takes a strip at the bottom of every main screen. At the largest font
+  the three tabs are stacked in rows and take about a third of the screen (P1 in `docs/break-it.md`). The search
   field sits at the top, which is the hardest place for Mikko's thumb to reach.
 - **Code:** `src/navigation/AppNavigator.tsx` (`Tabs`, `TAB_ICONS`, `AppNavigator`),
+  `src/navigation/AppTabBar.tsx`, `src/navigation/tabBarLayout.ts`,
   `src/components/Common.tsx` (`BackButton`).
 - **Evidence:** `S1-search-empty.png` and `B14.PNG`: icon and word on every tab at normal font size; `B15.PNG`: the
-  "‹ Back" button. **`B10.PNG`: at the largest font the tab labels are cut off (P1, open).** S12 to add.
+  "‹ Back" button. `B10.PNG`: at the largest font the tab labels were cut off
+  (P1). Fixed in code and tested (`tabBar.test.tsx`); **a new iPhone screenshot is still to add.** S12 to add.
 
 ## D2 When search runs: after a pause, or on a button
 - **Need:** Mikko wants quick browsing without wasting data. Raili types slowly (journey step 2).
@@ -248,16 +250,16 @@ stateDiagram-v2
 - **Choice:** option 3. Pictures say "Picture of the artwork …". A card is one button: "*title*, *artist*,
   opens the artwork". In Data saver mode the card also offers a "Load picture" screen-reader action.
   Settings rows are switches with a state. Messages are announced. The touch minimum is 56 dp, text is
-  never limited to a number of lines, and the app's own components have no fixed height. The exception is the
-  navigation library's tab bar, which cuts off its labels at the largest font (P1, open).
+  never limited to a number of lines, and the app's own components have no fixed height. The
+  navigation library's tab bar did have one, so it is now calculated from the font size (P1).
 - **Why:** inclusivity; contrast (D7); U2, every icon button has a word. ISO 25010: *inclusivity*.
 - **Cost:** long labels take longer to hear. Big text means long titles make tall cards.
 - **Code:** `src/components/labels.ts` (`pictureLabel`, `artistText`), `src/components/ArtworkImage.tsx`,
   `src/components/ArtworkCard.tsx` (`accessibilityActions`), `src/screens/SettingsScreen.tsx`
   (`accessibilityRole="switch"`), `src/hooks/useToast.tsx` (`announceForAccessibility`),
-  `src/theme/theme.ts` (`minTouch`).
-- **Evidence:** `B10.PNG` (largest font): the search screen's text grows and wraps, **but the tab labels are cut off
-  (P1, open)**. B11–B14 were photographed at normal font size, so they do not prove the largest font; to repeat.
+  `src/theme/theme.ts` (`minTouch`), `src/navigation/tabBarLayout.ts` (`tabBarLayout`).
+- **Evidence:** `B10.PNG` (largest font): the search screen's text grows and wraps, but the tab labels were cut off
+  (P1; fixed in code, **iPhone retest to add**). B11–B14 were photographed at normal font size, so they do not prove the largest font; to repeat.
   Android TalkBack (B16) was **not tested**, because only an iPhone was available. Additional evidence: Ammar
   reported a successful iPhone VoiceOver test (no screenshot); it does not replace TalkBack.
 
@@ -341,7 +343,7 @@ on the phone, not a table.
 - **Cost:** more files, and a change to one feature touches three layers.
 - **Code:** folders `src/api`, `src/db`, `src/hooks`, `src/components`, `src/screens`; `App.tsx`.
 - **Evidence:** a search of `src/screens/` for `fetch(`, `drizzle`, `expo-sqlite`, `db/` and SQL finds
-  nothing (2026-12-12); 22 unit tests run without a phone.
+  nothing (2026-12-12); 38 unit tests run without a phone.
 
 ---
 

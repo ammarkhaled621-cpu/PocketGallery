@@ -1,28 +1,34 @@
 // components/Toast.tsx – the success / Undo bar shown above the tab bar (C4, D6).
-import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../hooks/useSettings';
+import { useTabBarLayout } from '../navigation/tabBarLayout';
 
 type Props = { message: string; actionLabel?: string; onAction?: () => void };
 
-/** Space kept free for the bottom tab bar, so the toast never covers it. The tab labels grow with
- *  the phone's font size, so the space grows too (Raili uses the largest font). */
-const tabBarAllowance = (fontScale: number) => 56 + Math.ceil(16 * Math.max(1, fontScale));
+/** Gap between the toast and the tab bar, whose height follows the phone's font size. */
+const GAP_ABOVE_TABS = 23;
 
 export function Toast({ message, actionLabel, onAction }: Props) {
   const t = useTheme();
   const insets = useSafeAreaInsets();
-  const { fontScale } = useWindowDimensions();
+  const { height } = useWindowDimensions();
+  const tabBar = useTabBarLayout();
+  const stacked = tabBar.mode === 'stacked';
+  const bottom = tabBar.height + GAP_ABOVE_TABS;
+  const text = <Text style={{ color: t.colors.onToast, fontSize: t.font.body }}>{message}</Text>;
 
   return (
     <View
       pointerEvents="box-none"
-      style={[styles.wrap, { bottom: insets.bottom + tabBarAllowance(fontScale), paddingHorizontal: t.space.m }]}
+      style={[styles.wrap, { bottom, paddingHorizontal: t.space.m }]}
     >
       <View
         accessibilityLiveRegion="polite"
         style={[
           styles.bar,
+          // Very large text: the message scrolls if needed, so Undo is always on the screen.
+          stacked && [styles.barStacked, { maxHeight: height - bottom - insets.top - t.space.s }],
           {
             backgroundColor: t.colors.toast,
             borderRadius: t.radius,
@@ -32,7 +38,7 @@ export function Toast({ message, actionLabel, onAction }: Props) {
           },
         ]}
       >
-        <Text style={[styles.message, { color: t.colors.onToast, fontSize: t.font.body }]}>{message}</Text>
+        {stacked ? <ScrollView style={styles.messageStacked}>{text}</ScrollView> : <View style={styles.message}>{text}</View>}
         {actionLabel && onAction ? (
           <Pressable
             onPress={onAction}
@@ -65,6 +71,8 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     shadowOffset: { width: 0, height: 2 },
   },
+  barStacked: { flexDirection: 'column', flexWrap: 'nowrap', alignItems: 'stretch' },
+  messageStacked: { flexGrow: 0, flexShrink: 1 },
   message: { flexGrow: 1, flexShrink: 1, flexBasis: 180 },
   action: { alignItems: 'center', justifyContent: 'center' },
 });

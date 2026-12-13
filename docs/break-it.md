@@ -51,7 +51,7 @@ Checked and **not** a problem:
 
 | Command | Result on 2026-12-12 |
 |---|---|
-| `npm test` | 22 / 22 pass (API mapping, errors, cancel, timeout, saved-row mapping, 8 search hook break-it cases) |
+| `npm test` | 38 / 38 pass on 2026-12-13 (API mapping, errors, cancel, timeout, saved-row mapping, 8 search hook break-it cases, 16 tab bar and Undo bar cases) |
 | `npm run test:live` | 4 / 4 pass against the real API |
 | `npm run typecheck`, `npx expo lint` | clean |
 | `npx expo-doctor` | 20 / 20 |
@@ -85,15 +85,26 @@ crash or raw error text.
 **Summary of the screenshot check:** 6 verified (B1, B2, B5, B6, B7, B8) · 4 partial or unclear (B3, B4, B9,
 B15) · 1 problem visible (B10) · 4 not supported (B11–B14) · 1 not tested (B16).
 
-### Open problem P1: tab labels are cut off at the largest font (B10)
+### Problem P1: tab labels are cut off at the largest font (B10) – fixed in code, iPhone retest pending
 
 - **Seen in:** `B10.PNG`. Only the top of the first letter of Search, Saved and Settings is visible.
-- **Cause (from the code):** the labels follow the phone's font size (`tabBarAllowFontScaling: true` in
+- **Cause (from the code before the fix):** the labels follow the phone's font size (`tabBarAllowFontScaling: true` in
   `src/navigation/AppNavigator.tsx`), but React Navigation's tab bar keeps a fixed height (49 plus the safe
   area) and the app does not override it.
 - **Who it hurts:** Raili, who uses the largest font. The icons stay visible, but the words do not.
-- **Status:** open. App code was not changed in this round. Once fixed, B10–B14 need a new run at the
-  largest font. The Undo bar's distance (F6) assumes a tab bar that grows, so check it in the same run.
+- **Fix (2026-12-13):** `src/navigation/tabBarLayout.ts` calculates the bar from the phone's font size and
+  width. The bar grows with the text; when the words no longer fit side by side, `src/navigation/AppTabBar.tsx`
+  gives each tab its own full-width row (icon + word). Dynamic Type is not limited. The Undo bar
+  (`src/components/Toast.tsx`) uses the same height, so it stays above the tabs, and its message scrolls if
+  it is too long, so Undo is always on the screen.
+- **Cost:** at the largest size the tab bar takes about a third of Ammar's screen (242 of 678 points).
+- **Checked by Claude (2026-12-13), not on a phone:** 16 automated tests (`src/navigation/__tests__/tabBar.test.tsx`).
+  The real tab bar and Undo bar were also rendered in Chrome with text scaled like iOS: 9 font sizes from normal
+  to the maximum (3.571×), 3 phone shapes, both themes. The old code showed the cut-off labels there; the new
+  code showed every label complete at all enlarged sizes, and was pixel-identical to the old code at normal size
+  on the two phone shapes compared. This is a simulation, not an iPhone.
+- **Status:** P1 closes when B10 is repeated on the iPhone. `B10.PNG` stays as the "before" picture; save new
+  ones under new names, e.g. `B10-after-fix.PNG`. B11–B14 are needed at the largest font too.
 
 ### Screen readers
 
@@ -106,5 +117,5 @@ B15) · 1 problem visible (B10) · 4 not supported (B11–B14) · 1 not tested (
 - B3: close the app completely in airplane mode, open it again, and take the screenshot before the network
   returns. If Expo Go cannot load the project without a network, write that down instead.
 - B9: the detail screen of the long-title work with the "Saved …" bar showing.
-- B10–B14: at the largest font, after P1 is fixed. B13 on a results screen.
+- B10–B14: at the largest font, on the version with the P1 fix. B13 on a results screen.
 - B15: the counter after five fast taps on Load more ("Showing 40 of 84"), and the single "Saved" bar.
