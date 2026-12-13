@@ -41,13 +41,16 @@ is in `docs/break-it.md`.
 | B7 | `B7.PNG` | ✅ Verified |
 | B8 | `B8.PNG` | ✅ Verified (long title) |
 | B9 | `B9.PNG` | 🟡 Partial |
-| B10 | `B10.PNG` | ❌ **Problem visible** |
+| B10 | `B10.PNG` (before the fix), `B10-after-fix.PNG` (after) | ✅ Verified after the fix (P1) |
 | B11 | `B11.PNG` | ⚠️ Not supported |
 | B12 | `B12.PNG` | ⚠️ Not supported |
-| B13 | `B13.PNG` | ⚠️ Not supported |
+| B13 | `B13.PNG`, `B10-after-fix.PNG` | 🟡 Partial |
 | B14 | `B14.PNG` | ⚠️ Not supported |
 | B15 | `B15.PNG` | 🟡 Partial |
 | B16 | none | ⬜ Not tested |
+
+`B10-after-fix.PNG` was taken on 2026-12-13 at 17:27 (original name `IMG_0302.PNG`, contents unchanged). The
+earlier `B10.PNG` is kept as the "before" picture.
 
 The iPhone VoiceOver test was reported as successful by Ammar, without a screenshot. It is additional
 accessibility evidence and not a substitute for TalkBack (B16).
@@ -80,7 +83,7 @@ accessibility evidence and not a substitute for TalkBack (B16).
 
 Totals: S1–S16 → 6 full, 6 partial, 4 missing (S3, S4, S8, S12), plus S10b. (An earlier version of this file
 said 5 full and 7 missing before the B files were added; the right count then was 4 full, 4 partial, 8 missing.)
-B1–B15 → 15 files: 6 verified, 4 partial or unclear, 1 showing a problem, 4 not supporting their test. B16 → not
+B1–B15 → 16 files: 7 verified (B10 after the fix), 5 partial or unclear, 3 at the wrong font size. B16 → not
 tested. V → 1 of 2. T → 0 of 3.
 
 Unless a line says otherwise: standard theme, Data saver **off**, normal font size, network **on**.

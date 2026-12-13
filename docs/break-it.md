@@ -10,7 +10,7 @@ The tests were done in two parts, kept apart here:
    review found 7 problems, which are fixed in commits `60c5819` and `33c906d` (after the `before-test` tag).
 2. **On the phone** (Ammar, iPhone, Expo Go). Ammar reported B1–B15 as passed and added one screenshot per
    test on 2026-12-13. Each image was then compared with the expected result. **The images do not support
-   every reported pass, and B10 shows a real problem**; see "Phone results" below.
+   every reported pass, and B10 showed a real problem (P1), since fixed**; see "Phone results" below.
 
 ## Before break-it: main flow on the phone
 
@@ -59,7 +59,7 @@ Checked and **not** a problem:
 
 ## Phone results
 
-Run by Ammar on an iPhone in Expo Go; screenshots taken 2026-12-13, 16:49–17:06. "Reported" is what Ammar
+Run by Ammar on an iPhone in Expo Go; screenshots taken 2026-12-13, 16:49–17:06, and `B10-after-fix.PNG` at 17:27 on the version with the P1 fix. "Reported" is what Ammar
 reported. "Screenshot check" is what the image itself shows (checked by Claude). No screenshot shows a
 crash or raw error text.
 
@@ -74,18 +74,18 @@ crash or raw error text.
 | B7 | `<script>` | "The museum could not search for this" | Passed | ✅ Verified | `B7.PNG` | Message, advice, **Try again**, **Open saved works** |
 | B8 | Long title list (`page from`, Load more) | Whole title wraps, nothing cut, "Artist unknown" where missing | Passed | ✅ Verified (long title) | `B8.PNG` | A title of nine lines, complete, with its artist. "Artist unknown" is not in this image but is in `B4-network-restored.PNG` |
 | B9 | Long title detail + Saved bar | Title wraps; bar shows a shortened title | Passed | 🟡 Partial | `B9.PNG` | The **Saved list** with the complete long title, not the detail screen or the "Saved …" bar. `B14.PNG` shows a shortened title in the "Removed …" bar |
-| B10 | Largest font, search | Nothing cut off, tab labels readable | Passed | ❌ **Problem visible** | `B10.PNG` | Very large text; heading, field and counter wrap and stay readable, but **each tab label is cut to the top of an "S"** |
+| B10 | Largest font, search | Nothing cut off, tab labels readable | Passed | ✅ Verified after the fix (P1) | `B10.PNG` (before), `B10-after-fix.PNG` (after) | Before: text wraps and stays readable, but each tab label is cut to the top of an "S". After: icon and the complete words Search, Saved and Settings, one row each. The after image shows the empty search screen, not results |
 | B11 | Largest font, detail | Save button and facts reachable, nothing cut off | Passed | ⚠️ Not supported | `B11.PNG` | Save button and facts, but at **normal** font size |
 | B12 | Largest font, settings | Both switches and labels readable and reachable | Passed | ⚠️ Not supported | `B12.PNG` | Settings at **normal** font size (same text size as `S13-settings-high-contrast.png`) |
-| B13 | Largest font + High contrast | Nothing cut off, high-contrast colours | Passed | ⚠️ Not supported | `B13.PNG` | Same Settings screen as B12, High contrast on, **normal** font size. (`B10.PNG` does show largest font with High contrast, with the problem above) |
+| B13 | Largest font + High contrast | Nothing cut off, high-contrast colours | Passed | 🟡 Partial | `B13.PNG`, `B10-after-fix.PNG` | `B13.PNG` is the Settings screen at **normal** font size. `B10-after-fix.PNG` does show largest font with High contrast and complete tab labels, but no results screen |
 | B14 | Largest font, Undo bar | Bar above the tab bar | Passed | ⚠️ Not supported | `B14.PNG` | The Undo bar is above the tab bar, but at **normal** font size |
 | B15 | Fast taps | 40 results after 5 taps; one "Saved" bar | Passed | 🟡 Partial | `B15.PNG` | Detail screen with "Saved – tap to remove". No result counter and no "Saved" bar, so neither expected result is visible. Load more ×5 is covered by a unit test |
 | B16 | Android TalkBack | Card read as "title, artist, button"; picture read as "Picture of the artwork …" | **Not tested** | ⬜ Not tested | none | Ammar only has an iPhone |
 
-**Summary of the screenshot check:** 6 verified (B1, B2, B5, B6, B7, B8) · 4 partial or unclear (B3, B4, B9,
-B15) · 1 problem visible (B10) · 4 not supported (B11–B14) · 1 not tested (B16).
+**Summary of the screenshot check:** 7 verified (B1, B2, B5, B6, B7, B8, and B10 after the fix) · 5 partial or
+unclear (B3, B4, B9, B13, B15) · 3 not supported (B11, B12, B14: normal font size) · 1 not tested (B16).
 
-### Problem P1: tab labels are cut off at the largest font (B10) – fixed in code, iPhone retest pending
+### Problem P1: tab labels are cut off at the largest font (B10) – labels confirmed fixed on the iPhone, navigation picture pending
 
 - **Seen in:** `B10.PNG`. Only the top of the first letter of Search, Saved and Settings is visible.
 - **Cause (from the code before the fix):** the labels follow the phone's font size (`tabBarAllowFontScaling: true` in
@@ -103,8 +103,11 @@ B15) · 1 problem visible (B10) · 4 not supported (B11–B14) · 1 not tested (
   to the maximum (3.571×), 3 phone shapes, both themes. The old code showed the cut-off labels there; the new
   code showed every label complete at all enlarged sizes, and was pixel-identical to the old code at normal size
   on the two phone shapes compared. This is a simulation, not an iPhone.
-- **Status:** P1 closes when B10 is repeated on the iPhone. `B10.PNG` stays as the "before" picture; save new
-  ones under new names, e.g. `B10-after-fix.PNG`. B11–B14 are needed at the largest font too.
+- **Seen on the iPhone after the fix:** `B10-after-fix.PNG` (17:27, largest font, High contrast). All three words
+  are complete. The bar is 244 points high, the same as in the Chrome simulation.
+- **Status:** the cut-off labels are **confirmed fixed on the iPhone**. Not shown by a picture yet: opening another
+  tab at the largest font, and the standard theme. Switching tabs in the stacked bar is covered by the automated
+  tests. One picture of the Saved or Settings tab at the largest font closes P1 completely.
 
 ### Screen readers
 
@@ -117,5 +120,7 @@ B15) · 1 problem visible (B10) · 4 not supported (B11–B14) · 1 not tested (
 - B3: close the app completely in airplane mode, open it again, and take the screenshot before the network
   returns. If Expo Go cannot load the project without a network, write that down instead.
 - B9: the detail screen of the long-title work with the "Saved …" bar showing.
-- B10–B14: at the largest font, on the version with the P1 fix. B13 on a results screen.
+- B11, B12, B14: at the largest font, on the version with the P1 fix. B12 (Settings tab) or B14 (Saved tab) also
+  closes P1. B14 must show the Undo bar above the stacked tabs.
+- B13: a results screen at the largest font with High contrast.
 - B15: the counter after five fast taps on Load more ("Showing 40 of 84"), and the single "Saved" bar.

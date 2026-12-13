@@ -45,8 +45,9 @@ Theory used, from the course slides:
   `src/navigation/AppTabBar.tsx`, `src/navigation/tabBarLayout.ts`,
   `src/components/Common.tsx` (`BackButton`).
 - **Evidence:** `S1-search-empty.png` and `B14.PNG`: icon and word on every tab at normal font size; `B15.PNG`: the
-  "‹ Back" button. `B10.PNG`: at the largest font the tab labels were cut off
-  (P1). Fixed in code and tested (`tabBar.test.tsx`); **a new iPhone screenshot is still to add.** S12 to add.
+  "‹ Back" button. Largest font, before and after the P1 fix:
+  `B10.PNG` (labels cut off) → `B10-after-fix.PNG` (all three words complete). Switching tabs in the stacked bar:
+  `tabBar.test.tsx` (pass); a phone picture of another tab at that size is still to add. S12 to add.
 
 ## D2 When search runs: after a pause, or on a button
 - **Need:** Mikko wants quick browsing without wasting data. Raili types slowly (journey step 2).
@@ -259,7 +260,8 @@ stateDiagram-v2
   (`accessibilityRole="switch"`), `src/hooks/useToast.tsx` (`announceForAccessibility`),
   `src/theme/theme.ts` (`minTouch`), `src/navigation/tabBarLayout.ts` (`tabBarLayout`).
 - **Evidence:** `B10.PNG` (largest font): the search screen's text grows and wraps, but the tab labels were cut off
-  (P1; fixed in code, **iPhone retest to add**). B11–B14 were photographed at normal font size, so they do not prove the largest font; to repeat.
+  (P1); `B10-after-fix.PNG` shows them complete after the fix. B11, B12 and B14 were photographed at normal font size, so the detail screen,
+  Settings and the Undo bar at the largest font are still to show.
   Android TalkBack (B16) was **not tested**, because only an iPhone was available. Additional evidence: Ammar
   reported a successful iPhone VoiceOver test (no screenshot); it does not replace TalkBack.
 
