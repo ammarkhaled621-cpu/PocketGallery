@@ -70,7 +70,7 @@ Phone status: main flow passed on Ammar's phone (`before-test`), and break-it B1
 | D8 state table + Mermaid state diagram | ✅ in `docs/decisions.md` |
 | D12 ER diagram | ✅ in `docs/decisions.md` |
 | All 7 design principles + 5 UX rules used; ISO 25010 in every record | 🟡 coverage table in `docs/decisions.md`; the 5 UX rules still need confirming (open question 2) |
-| Break-it tests with screenshots | 🟡 review, fixes F1–F7, automated tests and phone round B1–B16 (16/16 passed) done in `docs/break-it.md`; screenshots: 9 phone files added 2026-12-12 cover S1, S7, S10, S13 fully and S2, S5, S9, S11 partly; **no B1–B16 screenshot yet** (`docs/screenshots.md`, "Status by ID") |
+| Break-it tests with screenshots | 🟡 review, fixes F1–F7, automated tests and phone round B1–B16 (16/16 passed) done in `docs/break-it.md`; screenshots: 9 phone files added 2026-12-12 cover S1, S7, S10, S10b (Undo restored, D6), S13 fully and S2, S5, S9, S11 partly; **no B1–B16 screenshot yet** (`docs/screenshots.md`, "Status by ID") |
 | Reflection (decisions that held up, ISO 9241-210, what testing could not show) | ⬜ Ammar |
 
 ## Tests
@@ -103,3 +103,4 @@ Claude cannot run the app on a phone or simulator (no Xcode on this Mac); every 
 - 2026-12-12 — Ammar: main flow passed on the phone. Tag `before-test` on `c900a96`. Break-it review: 7 problems fixed (F1–F7), hook tests added, SDK 58 patch updates. Decision records, break-it doc and screenshot list written.
 - 2026-12-12 — Ammar: break-it round B1–B16 passed on the phone (16/16, no crash, no raw error). Docs updated; no app code changed. Remaining: screenshots, T1–T3 measurements, V1, report, then `v1-final`.
 - 2026-12-12 — 9 phone screenshots added, renamed to descriptive names (bytes unchanged) and mapped to S IDs in `docs/screenshots.md`; none shows a break-it case. The screenshots look like an iPhone, so the B16 screen reader was probably VoiceOver rather than TalkBack (Ammar to confirm).
+- 2026-12-13 — Ammar confirmed IMG_0271 was taken after tapping UNDO: renamed `S10b-undo-restored-saved-list.png` (bytes unchanged) and used as D6 evidence (main flow, not break-it).

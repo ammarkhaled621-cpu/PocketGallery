@@ -6,7 +6,7 @@
 > from `docs/screenshots.md`. A record counts only when its evidence is real, so before the report put
 > the actual screenshot in place of each "to add" and the measured taps/time in place of each "to measure".
 > Which screenshot IDs already have a file (and which are only partial) is tracked in `docs/screenshots.md`
-> ("Status by ID"): on 2026-12-12, S1, S7, S10 and S13 are in, S2, S5, S9 and S11 are partial.
+> ("Status by ID"): on 2026-12-12, S1, S7, S10, S10b (Undo restored) and S13 are in, S2, S5, S9 and S11 are partial.
 >
 > **Compared record for step 6: D9** (the `before-test` and `v1-final` versions behave differently;
 > screenshots V1 and V2).
@@ -126,8 +126,11 @@ Theory used, from the course slides:
 - **Code:** `src/components/AppButton.tsx`, `src/screens/ArtworkDetailScreen.tsx` (Save button),
   `src/screens/SavedScreen.tsx` (Remove), `src/hooks/useSavedArtworks.ts` (`useRemoveWithUndo`,
   `useSavedArtwork`), `src/hooks/useToast.tsx` (`UNDO_TIME_MS`).
-- **Evidence:** main-flow test "save / remove / undo" and B15 (fast taps, one "Saved" bar) passed on Ammar's phone 2026-12-12;
-  screenshots S5, S8, S10, B15 to add.
+- **Evidence:** main-flow test "save / remove / undo" and B15 (fast taps, one "Saved" bar) passed on Ammar's phone 2026-12-12.
+  Undo sequence on the phone (2026-12-12, 17:36, High contrast): `docs/screenshots/S9-saved-list-high-contrast.png`
+  (Cat and Butterfly saved) → `S10-undo-bar-high-contrast.png` (after Remove: "Removed … UNDO" bar above the
+  tab bar) → `S10b-undo-restored-saved-list.png` (after tapping UNDO: the work is back in Saved works).
+  Still to add: S5 with the Save button visible, S8, B15.
 
 ## D7 Visual style: colours, text sizes, spacing (theme file)
 - **Need:** Raili: "grey text on white", tiny buttons. Everyone: a calm museum feel.
@@ -158,7 +161,7 @@ Theory used, from the course slides:
 - **Code:** `src/components/StatusView.tsx`, `src/hooks/useToast.tsx`, `src/components/Toast.tsx`,
   `src/hooks/useArtworkSearch.ts` (`SearchStatus`, `MoreStatus`), `src/hooks/useArtworkDetail.ts`
   (`DetailStatus`).
-- **Evidence:** hook tests (pass); B1, B5 passed on Ammar's phone 2026-12-12; screenshots S1, S4, S8, S10, S11, B1, B5 to add.
+- **Evidence:** hook tests (pass); B1, B5 passed on Ammar's phone 2026-12-12; screenshot S10 (`S10-undo-bar-high-contrast.png`) and S1 (`S1-search-empty.png`) in; S4, S8, S11, B1, B5 to add.
 
 ### State table
 

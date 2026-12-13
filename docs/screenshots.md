@@ -18,7 +18,7 @@ bytes are unchanged (same MD5 before and after).
 | `S5-detail-top-partial.png` | IMG_0267 | Detail of **Cat and Butterfly**: Back, picture, **View full screen**, title, artist, date 1788 | **S5** 🟡 partial: the **Save** button is below the edge of the screenshot |
 | `S7-comfort-view.png` | IMG_0272 | Comfort view: picture alone on black, **Close full screen** button | **S7** ✅ full |
 | `S9-saved-list-high-contrast.png` | IMG_0269 | Saved tab in High contrast: "1 saved · open without a network", Cat and Butterfly with **Remove** | **S9** 🟡 partial: one work (S9 asks for 2–3) and High contrast instead of the standard theme. Also usable as High contrast evidence for D7 / E1 |
-| `S9-saved-list-high-contrast-second.png` | IMG_0271 | Looks identical to the file above, same minute (17:36), but a different file | Taken right after the Undo bar below. **If Ammar tapped UNDO before taking it**, it shows the work restored (evidence for D6). Ammar to confirm; until then treat it as a duplicate |
+| `S10b-undo-restored-saved-list.png` | IMG_0271 | Saved tab in High contrast, Cat and Butterfly back in the list ("1 saved"). Ammar confirmed on 2026-12-13 that he took it **after tapping UNDO** on the bar in `S10-undo-bar-high-contrast.png` | **S10b: Undo restoration**, evidence for **D6** (remove → Undo → work restored). Main-flow evidence, **not** a break-it test |
 | `S10-undo-bar-high-contrast.png` | IMG_0270 | Saved tab in High contrast right after **Remove**: "Removed "Cat and Butterfly" from saved works" + **UNDO**; the bar sits above the tab bar; empty state behind it | **S10** ✅ (High contrast, not standard). The empty state behind the bar is **S11** 🟡 partial (S11 asks for it after the bar has gone) |
 | `S13-settings-high-contrast.png` | IMG_0268 | Settings in High contrast, **High contrast On**, **Data saver On**, font-size note, data source | **S13** ✅ (Data saver is also on, which the screenshot shows openly) |
 
@@ -45,6 +45,7 @@ What these screenshots do **not** show:
 | S8 | ⬜ missing | |
 | S9 | 🟡 partial (1 work, High contrast) | `S9-saved-list-high-contrast.png` |
 | S10 | ✅ (High contrast) | `S10-undo-bar-high-contrast.png` |
+| S10b | ✅ Undo restored the work (D6) | `S10b-undo-restored-saved-list.png` |
 | S11 | 🟡 partial (Undo bar still showing) | `S10-undo-bar-high-contrast.png` |
 | S12 | ⬜ missing (both settings off) | |
 | S13 | ✅ | `S13-settings-high-contrast.png` |
@@ -56,7 +57,7 @@ What these screenshots do **not** show:
 | V2 | ⬜ missing (can reuse B7) | |
 | T1–T3 | ⬜ not measured yet (taps, time, end-state screenshot) | |
 
-Totals: S1–S16 → 5 full, 4 partial, 7 missing. B1–B16 → 0 of 17 files. V → 0 of 2. T → 0 of 3.
+Totals: S1–S16 → 5 full, 4 partial, 7 missing, plus S10b (Undo restored, D6). B1–B16 → 0 of 17 files. V → 0 of 2. T → 0 of 3.
 
 The most important gap for the grade is B1–B16. If you took any of them during the break-it round,
 copy them in as `docs/screenshots/B<n>-<short-description>.png`; there is no need to repeat the tests.
