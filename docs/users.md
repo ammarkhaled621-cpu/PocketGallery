@@ -47,16 +47,16 @@ there.
 journey
     title Find an artwork and save it
     section Find
-      Open the app (Mikko: last search restored): 4: Raili, Mikko
+      Open the app: 4: Raili, Mikko
       Type a search word: 3: Raili, Mikko
-      Wait for results (Mikko: network may drop): 3: Raili, Mikko
-      Scan the result list (Mikko: pictures off with Data saver): 4: Raili, Mikko
+      Wait for results: 3: Raili, Mikko
+      Scan the result list: 4: Raili, Mikko
     section Look
       Open an artwork: 5: Raili, Mikko
-      View the picture full screen (Raili: Comfort view): 5: Raili
+      View it full screen: 5: Raili
     section Keep
       Save the artwork: 5: Raili, Mikko
-      Open Saved works later, offline (Mikko): 5: Mikko
+      Open it later offline: 5: Mikko
 ```
 
 Where the personas differ: Raili relies on large text, the screen reader and Comfort view (steps 3–6);

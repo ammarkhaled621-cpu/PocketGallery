@@ -322,10 +322,10 @@ erDiagram
         integer id PK "always 1"
         integer high_contrast "boolean, default false"
         integer data_saver "boolean, default false"
-        text last_query "continuity, default ''"
+        text last_query "continuity, default empty"
     }
     PICTURE_FILE {
-        text name PK "Documents/saved-images/<id>.jpg"
+        text name PK "saved-images/ID.jpg"
     }
     SAVED_ARTWORKS |o--o| PICTURE_FILE : "local_image_file"
 ```
