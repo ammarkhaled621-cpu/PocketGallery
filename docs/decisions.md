@@ -2,11 +2,11 @@
 
 > **Draft for the report.** Each record has the seven fields from slide 20. The **Code** field names
 > files and functions that exist in the repository (checked against `main`, 2026-12-12). The **Evidence**
-> field names automated tests that were run, phone tests Ammar reported as passed, and screenshot IDs
+> field names automated tests that were run, phone tests Ammar reported, and screenshot IDs
 > from `docs/screenshots.md`. A record counts only when its evidence is real, so before the report put
 > the actual screenshot in place of each "to add" and the measured taps/time in place of each "to measure".
 > Which screenshot IDs already have a file (and which are only partial) is tracked in `docs/screenshots.md`
-> ("Status by ID"): on 2026-12-12, S1, S7, S10, S10b (Undo restored) and S13 are in, S2, S5, S9 and S11 are partial.
+> ("Status by ID"), and what each B screenshot really shows in `docs/break-it.md`. Files are in `docs/screenshots/`.
 >
 > **Compared record for step 6: D9** (the `before-test` and `v1-final` versions behave differently;
 > screenshots V1 and V2).
@@ -38,11 +38,13 @@ Theory used, from the course slides:
 - **Why:** U1, real-world conventions: the bottom tab bar is the standard pattern on both platforms. U2,
   no mystery meat: every tab and the back button has a word. Proximity and space: three big targets
   within thumb reach. ISO 25010: *appropriateness recognizability* and *operability*.
-- **Cost:** the tab bar always takes a strip at the bottom of every main screen, and a taller one at the largest font. The search
+- **Cost:** the tab bar always takes a strip at the bottom of every main screen. Its height is fixed, so the labels are
+  cut off at the largest font (open problem P1 in `docs/break-it.md`). The search
   field sits at the top, which is the hardest place for Mikko's thumb to reach.
 - **Code:** `src/navigation/AppNavigator.tsx` (`Tabs`, `TAB_ICONS`, `AppNavigator`),
   `src/components/Common.tsx` (`BackButton`).
-- **Evidence:** B10 (tab labels readable at the largest font) passed on Ammar's phone 2026-12-12; screenshots S2, S5, S9, S12, B10 to add.
+- **Evidence:** `S1-search-empty.png` and `B14.PNG`: icon and word on every tab at normal font size; `B15.PNG`: the
+  "‹ Back" button. **`B10.PNG`: at the largest font the tab labels are cut off (P1, open).** S12 to add.
 
 ## D2 When search runs: after a pause, or on a button
 - **Need:** Mikko wants quick browsing without wasting data. Raili types slowly (journey step 2).
@@ -59,7 +61,7 @@ Theory used, from the course slides:
 - **Code:** `src/hooks/useArtworkSearch.ts` (`SEARCH_DEBOUNCE_MS`, `run`, `submit`, `meaningfulLength`),
   `src/hooks/useDebouncedValue.ts`.
 - **Evidence:** tests "fast typing sends one request, for the final word only", "a new search cancels
-  the old one", "punctuation-only input…" (`npm test`, pass); B6 passed on Ammar's phone 2026-12-12 (screenshot to add).
+  the old one", "punctuation-only input…" (`npm test`, pass); `B6.PNG` ("Type at least 2 letters").
 
 ## D3 Results: list or grid, what each item shows
 - **Need:** Raili needs big pictures and big text. Mikko scrolls with his thumb (journey step 4).
@@ -73,7 +75,8 @@ Theory used, from the course slides:
 - **Cost:** only one or two works fit on the screen, so Mikko scrolls more than with a grid.
 - **Code:** `src/components/ArtworkCard.tsx`, `src/screens/SearchScreen.tsx` (`FlatList`),
   `src/components/labels.ts` (`artistText`).
-- **Evidence:** B8 (very long titles wrap) passed on Ammar's phone 2026-12-12; screenshots S2, S14, B8 to add.
+- **Evidence:** `B8.PNG` (a nine-line title wraps completely), `B4-network-restored.PNG` (large card, "Artist
+  unknown", counter); S2 in the standard theme is partial.
 
 ## D4 Page size and how more results load
 - **Need:** Mikko's small data plan and patchy connection (journey step 4).
@@ -89,8 +92,8 @@ Theory used, from the course slides:
 - **Code:** `src/api/museum.ts` (`PAGE_SIZE`, `searchUrl`), `src/hooks/useArtworkSearch.ts` (`loadMore`,
   `hasMore`), `src/screens/SearchScreen.tsx` (footer).
 - **Evidence:** `searchUrl` test "always sends limit…"; live test "searches cat and pages with skip" (no
-  repeated ids between pages); test "tapping Load more five times fast loads one page"; B15 (counter says 40) passed on Ammar's phone 2026-12-12;
-  screenshots S3, S4, B15 to add.
+  repeated ids between pages); test "tapping Load more five times fast loads one page"; `B4-network-restored.PNG`
+  ("Showing 20 of 84 results"). Screenshots S3, S4 and the counter at 40 after fast taps (B15) to add.
 
 ## D5 Detail screen: order of information, missing data
 - **Need:** Raili wants to see the picture big and read about the work (journey steps 5–6). The data is
@@ -107,7 +110,8 @@ Theory used, from the course slides:
   few facts gives a short page.
 - **Code:** `src/api/museum.ts` (`toDetail`, `cleanText`, `cleanLine`),
   `src/screens/ArtworkDetailScreen.tsx`.
-- **Evidence:** test "keeps only facts that exist and strips HTML" (pass); screenshots S5, S6 to add.
+- **Evidence:** test "keeps only facts that exist and strips HTML" (pass); `B15.PNG` (picture, title, artist, date, Save, in that order) and
+  `B11.PNG` (facts), both in High contrast; `S5-detail-top-partial.png` (standard theme).
 
 ## D6 Save and remove: how the controls look; undo or confirm
 - **Need:** Raili saves favourites and dislikes icons without words. Mikko taps with one thumb on a
@@ -126,11 +130,12 @@ Theory used, from the course slides:
 - **Code:** `src/components/AppButton.tsx`, `src/screens/ArtworkDetailScreen.tsx` (Save button),
   `src/screens/SavedScreen.tsx` (Remove), `src/hooks/useSavedArtworks.ts` (`useRemoveWithUndo`,
   `useSavedArtwork`), `src/hooks/useToast.tsx` (`UNDO_TIME_MS`).
-- **Evidence:** main-flow test "save / remove / undo" and B15 (fast taps, one "Saved" bar) passed on Ammar's phone 2026-12-12.
+- **Evidence:** main-flow test "save / remove / undo" passed on Ammar's phone 2026-12-12.
   Undo sequence on the phone (2026-12-12, 17:36, High contrast): `docs/screenshots/S9-saved-list-high-contrast.png`
   (Cat and Butterfly saved) → `S10-undo-bar-high-contrast.png` (after Remove: "Removed … UNDO" bar above the
   tab bar) → `S10b-undo-restored-saved-list.png` (after tapping UNDO: the work is back in Saved works).
-  Still to add: S5 with the Save button visible, S8, B15.
+  `B11.PNG` shows **Save** and `B15.PNG` shows "Saved – tap to remove". Still to add: S8 (the "Saved" bar) and proof of
+  fast taps (B15 shows only the saved state).
 
 ## D7 Visual style: colours, text sizes, spacing (theme file)
 - **Need:** Raili: "grey text on white", tiny buttons. Everyone: a calm museum feel.
@@ -145,7 +150,7 @@ Theory used, from the course slides:
 - **Code:** `src/theme/theme.ts` (`standardTheme`, `highContrastTheme`), `src/hooks/useSettings.tsx`
   (`useTheme`).
 - **Evidence:** `node scripts/contrast.mjs`: every text pair from 8.7:1 to 21:1, borders 4.3:1 (run
-  2026-12-12); screenshots S2, S14 to add.
+  2026-12-12); `S2-cat-results-partial.png` (standard) and `B4-network-restored.PNG` (High contrast) show the two themes.
 
 ## D8 Feedback for every action (state table and diagram)
 - **Need:** Mikko dislikes endless spinners and silence; Raili needs to know what is happening (all
@@ -161,7 +166,8 @@ Theory used, from the course slides:
 - **Code:** `src/components/StatusView.tsx`, `src/hooks/useToast.tsx`, `src/components/Toast.tsx`,
   `src/hooks/useArtworkSearch.ts` (`SearchStatus`, `MoreStatus`), `src/hooks/useArtworkDetail.ts`
   (`DetailStatus`).
-- **Evidence:** hook tests (pass); B1, B5 passed on Ammar's phone 2026-12-12; screenshot S10 (`S10-undo-bar-high-contrast.png`) and S1 (`S1-search-empty.png`) in; S4, S8, S11, B1, B5 to add.
+- **Evidence:** hook tests (pass); `S1-search-empty.png` (idle), `B6.PNG` (too short), `B5.PNG` (empty), `B1-airplane-search.PNG`
+  (error), `B4-network-restored.PNG` (success), `S10-undo-bar-high-contrast.png` (Undo bar). S4 and S8 to add.
 
 ### State table
 
@@ -227,11 +233,12 @@ stateDiagram-v2
   (`ApiErrorKind`), `src/hooks/errorMessages.ts` (`friendlyError`), `src/hooks/useArtworkSearch.ts`
   (auto-retry).
 - **Evidence:** tests: offline, HTTP 500, bad JSON, 404, timeout, abort, refused, auto-retry (all pass);
-  B1, B4, B7 passed on Ammar's phone 2026-12-12; screenshots B1, B4, B7, V1, V2 to add.
+  `B1-airplane-search.PNG` (offline) and `B7.PNG` (refused search). `B4-network-restored.PNG` shows the results after
+  the network returned; that this happened without a tap is Ammar's report plus the unit test. V1 to add.
 - **Comparison of two versions:** in `before-test`, searching `<script>` (the firewall answers 403)
   showed "The museum could not answer – a problem on the museum's side, not yours". That is wrong, because
   the cause is the search text. In `v1-final` (fix F2, commit `60c5819`) it shows "The museum could not
-  search for this – Some characters are not accepted. Try plain words". Screenshot V1 still to take on `before-test`; V2 = B7 (to add).
+  search for this – Some characters are not accepted. Try plain words". Screenshot V1 still to take on `before-test`; V2 = `B7.PNG`.
 
 ## D10 Accessibility: screen reader texts, button and font sizes
 - **Need:** Raili uses the largest font and sometimes TalkBack. The API gives no alt text for pictures.
@@ -241,15 +248,18 @@ stateDiagram-v2
 - **Choice:** option 3. Pictures say "Picture of the artwork …". A card is one button: "*title*, *artist*,
   opens the artwork". In Data saver mode the card also offers a "Load picture" screen-reader action.
   Settings rows are switches with a state. Messages are announced. The touch minimum is 56 dp, text is
-  never limited to a number of lines, and nothing has a fixed height.
+  never limited to a number of lines, and the app's own components have no fixed height. The exception is the
+  navigation library's tab bar, which cuts off its labels at the largest font (P1, open).
 - **Why:** inclusivity; contrast (D7); U2, every icon button has a word. ISO 25010: *inclusivity*.
 - **Cost:** long labels take longer to hear. Big text means long titles make tall cards.
 - **Code:** `src/components/labels.ts` (`pictureLabel`, `artistText`), `src/components/ArtworkImage.tsx`,
   `src/components/ArtworkCard.tsx` (`accessibilityActions`), `src/screens/SettingsScreen.tsx`
   (`accessibilityRole="switch"`), `src/hooks/useToast.tsx` (`announceForAccessibility`),
   `src/theme/theme.ts` (`minTouch`).
-- **Evidence:** main-flow largest-font test and B10–B14 (largest font), B16 (TalkBack) passed on Ammar's phone 2026-12-12;
-  screenshots B10–B14, B16a, B16b to add.
+- **Evidence:** `B10.PNG` (largest font): the search screen's text grows and wraps, **but the tab labels are cut off
+  (P1, open)**. B11–B14 were photographed at normal font size, so they do not prove the largest font; to repeat.
+  Android TalkBack (B16) was **not tested**, because only an iPhone was available. Additional evidence: Ammar
+  reported a successful iPhone VoiceOver test (no screenshot); it does not replace TalkBack.
 
 ## D11 Settings: where they are, and their defaults
 - **Need:** Raili's High contrast and Mikko's Data saver must be easy to find, easy to understand, and
@@ -267,8 +277,8 @@ stateDiagram-v2
 - **Code:** `src/screens/SettingsScreen.tsx` (`SettingRow`), `src/hooks/useSettings.tsx`
   (`SettingsProvider`, `useTheme`), `src/db/settingsRepo.ts` (`DEFAULT_SETTINGS`, `updateSettings`),
   `src/db/schema.ts` (`settings`).
-- **Evidence:** main-flow test "settings kept after restart" passed on Ammar's phone (2026-12-12); screenshots
-  S12, S13 to add.
+- **Evidence:** main-flow test "settings kept after restart" passed on Ammar's phone (2026-12-12);
+  `S13-settings-high-contrast.png`; S12 (both off, the defaults) to add.
 
 ## D12 What is stored, what is fetched, old data (ER diagram)
 - **Need:** Mikko's saved works must open without a network and survive a restart. Settings and the last
@@ -288,8 +298,8 @@ stateDiagram-v2
 - **Code:** `src/db/schema.ts`, `src/db/savedRepo.ts`, `src/db/imageFiles.ts` (`storeImageForOffline`,
   `cleanupOrphanImages`), `src/db/migrations/0000_init.sql`, `src/hooks/useArtworkDetail.ts` (saved copy
   first).
-- **Evidence:** test "saved row mapping" (pass); main-flow offline test and B2, B3 (airplane mode)
-  passed on Ammar's phone 2026-12-12; screenshots B2, B3 to add.
+- **Evidence:** test "saved row mapping" (pass); main-flow offline test passed on Ammar's phone
+  (2026-12-12); `B2-offline-saved-artwork.PNG` (a saved work opens in airplane mode, picture included).
 
 ```mermaid
 erDiagram
@@ -365,7 +375,8 @@ on the phone, not a table.
 - **Code:** `src/components/ArtworkImage.tsx` (`deferred`, `getCachePathAsync`),
   `src/components/ArtworkCard.tsx` (`loadRequested`, "Load picture" action), `src/screens/SavedScreen.tsx`
   (no tap needed for local files).
-- **Evidence:** main-flow "Data Saver" passed on Ammar's phone (2026-12-12); screenshot S16 to add; test task T2 (taps, time) to measure.
+- **Evidence:** main-flow "Data Saver" passed on Ammar's phone (2026-12-12); `B8.PNG` shows a picture waiting for a tap; S16 with
+  one picture loaded to add; test task T2 (taps, time) to measure.
 
 ## E3 Mikko: Continue where he left off
 - **Need:** Mikko dislikes apps that forget where he was (journey step 1).
@@ -381,7 +392,8 @@ on the phone, not a table.
 - **Code:** `src/hooks/useArtworkSearch.ts` (initial `query` from `settings.lastQuery`, `setLastQuery`,
   auto-retry), `src/hooks/useSettings.tsx`, `src/db/schema.ts` (`last_query`).
 - **Evidence:** test "restores the last search and retries by itself…" (pass); main-flow "persistence
-  after restart" passed on Ammar's phone (2026-12-12); B3, B4 passed on Ammar's phone 2026-12-12; screenshots B3, B4 to add; test task T3
+  after restart" passed on Ammar's phone (2026-12-12); `B3-airplane-restart.PNG` shows the last
+  search `cat` in the field, but its loaded results mean it does not prove an offline restart (to repeat); test task T3
   (taps, time) to measure.
 
 ---

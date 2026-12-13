@@ -8,9 +8,9 @@ The tests were done in two parts, kept apart here:
 1. **Code and logic review plus automated tests** (Claude, 2026-12-12). Each case was traced through the
    code, odd inputs were sent to the real museum API, and the logic was covered with unit tests. That
    review found 7 problems, which are fixed in commits `60c5819` and `33c906d` (after the `before-test` tag).
-2. **On the phone** (Ammar, Expo Go, current `main` with fixes F1–F7). Ammar reported on 2026-12-12 that
-   all 16 cases B1–B16 **passed**: no crash, no raw error text. Screenshot IDs refer to
-   `docs/screenshots.md`; the screenshot files are not in the repository yet (`docs/screenshots/`).
+2. **On the phone** (Ammar, iPhone, Expo Go). Ammar reported B1–B15 as passed and added one screenshot per
+   test on 2026-12-13. Each image was then compared with the expected result. **The images do not support
+   every reported pass, and B10 shows a real problem**; see "Phone results" below.
 
 ## Before break-it: main flow on the phone
 
@@ -26,9 +26,9 @@ font size.
 | F1 | No results | Real API: `q=&&&` | Punctuation-only search returned the whole collection (41,905 works) | At least 2 letters or digits needed (`meaningfulLength` in `hooks/useArtworkSearch.ts`) | test "punctuation-only input…" |
 | F2 | Errors | Real API: `q=<script>` | Museum firewall answers HTTP 403 + HTML; app said "problem on the museum's side" | New error kind `rejected` (400/403/422) → "The museum could not search for this. Try plain words" | test "a refused search…"; B7, V1/V2 |
 | F3 | Airplane mode | Code review | After a network error, results did not come back by themselves when the network returned | Auto-retry when `useIsOffline` goes from true to false and the error was offline/timeout | test "restores the last search and retries…"; B4 |
-| F4 | Long title | Real API: 234-character titles (`sutra`) | "Saved …" / "Removed …" bar contained the full title and could cover the screen | `shortTitle` (48 characters) in `components/labels.ts` | B9 |
-| F5 | Fast taps | Code review | Two fast taps on Remove could run two removals; Undo after a save → remove done while the picture was still copying lost the offline picture | In-flight guard per artwork; Undo looks up the picture by id; picture deleted only if not saved again (`useRemoveWithUndo`) | B15 |
-| F6 | Largest font | Code review | The Undo bar was a fixed 72 dp above the bottom; a taller tab bar at large font could be covered | Distance grows with the phone's font scale (`components/Toast.tsx`) | B14 |
+| F4 | Long title | Real API: 234-character titles (`sutra`) | "Saved …" / "Removed …" bar contained the full title and could cover the screen | `shortTitle` (48 characters) in `components/labels.ts` | `B14.PNG` ("Removed …" bar with a shortened title) |
+| F5 | Fast taps | Code review | Two fast taps on Remove could run two removals; Undo after a save → remove done while the picture was still copying lost the offline picture | In-flight guard per artwork; Undo looks up the picture by id; picture deleted only if not saved again (`useRemoveWithUndo`) | code review; `B15.PNG` does not show this |
+| F6 | Largest font | Code review | The Undo bar was a fixed 72 dp above the bottom; a taller tab bar at large font could be covered | Distance grows with the phone's font scale (`components/Toast.tsx`) | not yet shown: `B14.PNG` is at normal font size |
 | F7 | Long title | Real API: artwork 170823 | A title contained a line break | Titles and artist names are collapsed to one line (`cleanLine` in `api/museum.ts`) | test "turns line breaks in titles…"; B8 |
 
 Checked and **not** a problem:
@@ -59,31 +59,52 @@ Checked and **not** a problem:
 
 ## Phone results
 
-Run by Ammar in Expo Go on the current `main` version (with fixes F1–F7). Expected = what the code is
-built to do. Result = as reported by Ammar on 2026-12-12; no case needed a further fix.
+Run by Ammar on an iPhone in Expo Go; screenshots taken 2026-12-13, 16:49–17:06. "Reported" is what Ammar
+reported. "Screenshot check" is what the image itself shows (checked by Claude). No screenshot shows a
+crash or raw error text.
 
-| ID | Case | Expected | Result | Crash / raw error? | Screenshot |
-|---|---|---|---|---|---|
-| B1 | Airplane mode, search | "No internet connection" + Try again + Open saved works; banner | ✅ PASSED | No | B1: to add |
-| B2 | Airplane mode, saved work | Picture and facts from the phone, "Showing your saved copy" | ✅ PASSED | No | B2: to add |
-| B3 | Airplane mode, restart | Last search in the field, offline message | ✅ PASSED | No | B3: to add |
-| B4 | Network back | Results appear without a tap | ✅ PASSED | No | B4: to add |
-| B5 | No results `zzqqxx` | "No artworks found for…" + Clear search | ✅ PASSED | No | B5: to add |
-| B6 | `&&&` | "Type at least 2 letters", no request | ✅ PASSED | No | B6: to add |
-| B7 | `<script>` | "The museum could not search for this" | ✅ PASSED | No | B7: to add |
-| B8 | Long title list (`page from`, Load more) | Whole title wraps, nothing cut, "Artist unknown" where missing | ✅ PASSED | No | B8: to add |
-| B9 | Long title detail + Saved bar | Title wraps; bar shows a shortened title | ✅ PASSED | No | B9: to add |
-| B10 | Largest font, search | Nothing cut off, tab labels readable | ✅ PASSED | No | B10: to add |
-| B11 | Largest font, detail | Save button and facts reachable, nothing cut off | ✅ PASSED | No | B11: to add |
-| B12 | Largest font, settings | Both switches and labels readable and reachable | ✅ PASSED | No | B12: to add |
-| B13 | Largest font + High contrast | Nothing cut off, high-contrast colours | ✅ PASSED | No | B13: to add |
-| B14 | Largest font, Undo bar | Bar above the tab bar | ✅ PASSED | No | B14: to add |
-| B15 | Fast taps | 40 results after 5 taps; one "Saved" bar | ✅ PASSED | No | B15: to add |
-| B16 | TalkBack | Card read as "title, artist, button"; picture read as "Picture of the artwork …" | ✅ PASSED | No | B16a, B16b: to add |
+| ID | Case | Expected | Reported | Screenshot check | File in `docs/screenshots/` | What the image shows |
+|---|---|---|---|---|---|---|
+| B1 | Airplane mode, search | "No internet connection" + Try again + Open saved works; banner | Passed | ✅ Verified | `B1-airplane-search.PNG` | Airplane icon, search `cat`, banner, friendly error, both buttons |
+| B2 | Airplane mode, saved work | Picture and facts from the phone, "Showing your saved copy" | Passed | ✅ Verified (picture, banner) | `B2-offline-saved-artwork.PNG` | Airplane icon, banner, Cat and Butterfly picture. The facts are below the edge of the image |
+| B3 | Airplane mode, restart | Last search in the field, offline message | Passed | 🟡 Unclear | `B3-airplane-restart.PNG` | Airplane icon, `cat` in the field and the banner, but also "Showing 20 of 84 results". Results are not stored, so a start without a network should show the offline error. The image fits results that were loaded before the network went off; it does not prove a restart |
+| B4 | Network back | Results appear without a tap | Passed | 🟡 Partial | `B4-network-restored.PNG` | Wi-Fi on, banner gone, 20 of 84 `cat` results. A still image cannot show that nobody tapped; the automatic retry is covered by a unit test |
+| B5 | No results `zzqqxx` | "No artworks found for…" + Clear search | Passed | ✅ Verified | `B5.PNG` | Message, advice and **Clear search** |
+| B6 | `&&&` | "Type at least 2 letters", no request | Passed | ✅ Verified (message) | `B6.PNG` | The message. That no request is sent is covered by a unit test |
+| B7 | `<script>` | "The museum could not search for this" | Passed | ✅ Verified | `B7.PNG` | Message, advice, **Try again**, **Open saved works** |
+| B8 | Long title list (`page from`, Load more) | Whole title wraps, nothing cut, "Artist unknown" where missing | Passed | ✅ Verified (long title) | `B8.PNG` | A title of nine lines, complete, with its artist. "Artist unknown" is not in this image but is in `B4-network-restored.PNG` |
+| B9 | Long title detail + Saved bar | Title wraps; bar shows a shortened title | Passed | 🟡 Partial | `B9.PNG` | The **Saved list** with the complete long title, not the detail screen or the "Saved …" bar. `B14.PNG` shows a shortened title in the "Removed …" bar |
+| B10 | Largest font, search | Nothing cut off, tab labels readable | Passed | ❌ **Problem visible** | `B10.PNG` | Very large text; heading, field and counter wrap and stay readable, but **each tab label is cut to the top of an "S"** |
+| B11 | Largest font, detail | Save button and facts reachable, nothing cut off | Passed | ⚠️ Not supported | `B11.PNG` | Save button and facts, but at **normal** font size |
+| B12 | Largest font, settings | Both switches and labels readable and reachable | Passed | ⚠️ Not supported | `B12.PNG` | Settings at **normal** font size (same text size as `S13-settings-high-contrast.png`) |
+| B13 | Largest font + High contrast | Nothing cut off, high-contrast colours | Passed | ⚠️ Not supported | `B13.PNG` | Same Settings screen as B12, High contrast on, **normal** font size. (`B10.PNG` does show largest font with High contrast, with the problem above) |
+| B14 | Largest font, Undo bar | Bar above the tab bar | Passed | ⚠️ Not supported | `B14.PNG` | The Undo bar is above the tab bar, but at **normal** font size |
+| B15 | Fast taps | 40 results after 5 taps; one "Saved" bar | Passed | 🟡 Partial | `B15.PNG` | Detail screen with "Saved – tap to remove". No result counter and no "Saved" bar, so neither expected result is visible. Load more ×5 is covered by a unit test |
+| B16 | Android TalkBack | Card read as "title, artist, button"; picture read as "Picture of the artwork …" | **Not tested** | ⬜ Not tested | none | Ammar only has an iPhone |
 
-**Summary:** 16 / 16 passed on the phone; 0 crashes; 0 raw error messages; no new problems found, so no
-code changed after this round.
+**Summary of the screenshot check:** 6 verified (B1, B2, B5, B6, B7, B8) · 4 partial or unclear (B3, B4, B9,
+B15) · 1 problem visible (B10) · 4 not supported (B11–B14) · 1 not tested (B16).
 
-**Evidence status:** the results above are Ammar's report. Slide 22 and report grade 3 ask for a
-screenshot of every case, so B1–B16 (B16 as B16a and B16b) still have to be added to
-`docs/screenshots/` and to the report.
+### Open problem P1: tab labels are cut off at the largest font (B10)
+
+- **Seen in:** `B10.PNG`. Only the top of the first letter of Search, Saved and Settings is visible.
+- **Cause (from the code):** the labels follow the phone's font size (`tabBarAllowFontScaling: true` in
+  `src/navigation/AppNavigator.tsx`), but React Navigation's tab bar keeps a fixed height (49 plus the safe
+  area) and the app does not override it.
+- **Who it hurts:** Raili, who uses the largest font. The icons stay visible, but the words do not.
+- **Status:** open. App code was not changed in this round. Once fixed, B10–B14 need a new run at the
+  largest font. The Undo bar's distance (F6) assumes a tab bar that grows, so check it in the same run.
+
+### Screen readers
+
+- **B16, Android TalkBack: not tested.** Ammar only has an iPhone, so nothing is claimed about TalkBack.
+- **Additional accessibility evidence, iPhone VoiceOver:** Ammar reported a successful VoiceOver test on the
+  iPhone. There is no screenshot or recording of it. It is a separate check and does **not** replace B16.
+
+### Still needed
+
+- B3: close the app completely in airplane mode, open it again, and take the screenshot before the network
+  returns. If Expo Go cannot load the project without a network, write that down instead.
+- B9: the detail screen of the long-title work with the "Saved …" bar showing.
+- B10–B14: at the largest font, after P1 is fixed. B13 on a results screen.
+- B15: the counter after five fast taps on Load more ("Showing 40 of 84"), and the single "Saved" bar.

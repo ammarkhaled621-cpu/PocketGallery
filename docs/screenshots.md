@@ -4,7 +4,7 @@ Take these on the **current `main` version** (after `git pull`, `npm install`, `
 `docs/screenshots/<ID>-<short-description>.png` (e.g. `docs/screenshots/S2-cat-results.png`) so the
 decision records and break-it results can point to them. Android: Power + Volume down; iPhone: Side button + Volume up.
 
-## Evidence available (checked 2026-12-12)
+## Main-flow screenshots (added 2026-12-12)
 
 Nine phone screenshots were added on 2026-12-12 (taken 17:31–17:36, Expo Go). Each one was opened and
 compared with the list below. They were renamed from the phone's `IMG_0264–0272.PNG` names; the image
@@ -22,47 +22,66 @@ bytes are unchanged (same MD5 before and after).
 | `S10-undo-bar-high-contrast.png` | IMG_0270 | Saved tab in High contrast right after **Remove**: "Removed "Cat and Butterfly" from saved works" + **UNDO**; the bar sits above the tab bar; empty state behind it | **S10** ✅ (High contrast, not standard). The empty state behind the bar is **S11** 🟡 partial (S11 asks for it after the bar has gone) |
 | `S13-settings-high-contrast.png` | IMG_0268 | Settings in High contrast, **High contrast On**, **Data saver On**, font-size note, data source | **S13** ✅ (Data saver is also on, which the screenshot shows openly) |
 
-What these screenshots do **not** show:
+None of these nine files is break-it evidence.
 
-- **No break-it case (B1–B16).** Wi-Fi is on in every image, there is no error, no `zzqqxx` / `&&&` /
-  `<script>` search, no long title, no Load more counter, and nothing proves the largest font size or a
-  screen reader. They are therefore **not** used as break-it evidence.
-- **The phone looks like an iPhone/iOS device** (Expo Go's blue tools button, iOS status icons on the
-  right). The B16 instructions say TalkBack (Android); on iOS the screen reader is **VoiceOver**. The
-  report should name the screen reader that was actually used.
+## Break-it screenshots (added 2026-12-13)
+
+Fifteen iPhone screenshots, B1–B15, with their original file names and unchanged contents. Each image matches
+its file name's place in the test order, but not every image shows the expected result. The full comparison
+is in `docs/break-it.md`.
+
+| ID | File | Check |
+|---|---|---|
+| B1 | `B1-airplane-search.PNG` | ✅ Verified |
+| B2 | `B2-offline-saved-artwork.PNG` | ✅ Verified (picture, banner) |
+| B3 | `B3-airplane-restart.PNG` | 🟡 Unclear |
+| B4 | `B4-network-restored.PNG` | 🟡 Partial |
+| B5 | `B5.PNG` | ✅ Verified |
+| B6 | `B6.PNG` | ✅ Verified (message) |
+| B7 | `B7.PNG` | ✅ Verified |
+| B8 | `B8.PNG` | ✅ Verified (long title) |
+| B9 | `B9.PNG` | 🟡 Partial |
+| B10 | `B10.PNG` | ❌ **Problem visible** |
+| B11 | `B11.PNG` | ⚠️ Not supported |
+| B12 | `B12.PNG` | ⚠️ Not supported |
+| B13 | `B13.PNG` | ⚠️ Not supported |
+| B14 | `B14.PNG` | ⚠️ Not supported |
+| B15 | `B15.PNG` | 🟡 Partial |
+| B16 | none | ⬜ Not tested |
+
+The iPhone VoiceOver test was reported as successful by Ammar, without a screenshot. It is additional
+accessibility evidence and not a substitute for TalkBack (B16).
 
 ## Status by ID
 
 | ID | Status | File |
 |---|---|---|
 | S1 | ✅ | `S1-search-empty.png` |
-| S2 | 🟡 partial (no counter) | `S2-cat-results-partial.png` |
+| S2 | 🟡 partial (no counter; `B4-network-restored.PNG` shows it, in High contrast) | `S2-cat-results-partial.png` |
 | S3 | ⬜ missing | |
 | S4 | ⬜ missing | |
 | S5 | 🟡 partial (no Save button) | `S5-detail-top-partial.png` |
-| S6 | ⬜ missing | |
+| S6 | 🟡 partial (facts of another artwork, High contrast; no About text or museum link) | `B11.PNG` |
 | S7 | ✅ | `S7-comfort-view.png` |
 | S8 | ⬜ missing | |
-| S9 | 🟡 partial (1 work, High contrast) | `S9-saved-list-high-contrast.png` |
+| S9 | 🟡 partial (High contrast; B9 has 2 works) | `S9-saved-list-high-contrast.png`, `B9.PNG` |
 | S10 | ✅ (High contrast) | `S10-undo-bar-high-contrast.png` |
 | S10b | ✅ Undo restored the work (D6) | `S10b-undo-restored-saved-list.png` |
 | S11 | 🟡 partial (Undo bar still showing) | `S10-undo-bar-high-contrast.png` |
 | S12 | ⬜ missing (both settings off) | |
 | S13 | ✅ | `S13-settings-high-contrast.png` |
-| S14 | ⬜ missing (results in High contrast) | |
-| S15 | ⬜ missing (detail in High contrast) | |
-| S16 | ⬜ missing (Data saver results) | |
-| B1–B16 | ⬜ missing: tests **passed** on the phone (Ammar's report), but no screenshot yet; **required for report grade 3** | |
+| S14 | ✅ | `B4-network-restored.PNG` |
+| S15 | ✅ | `B15.PNG` |
+| S16 | 🟡 partial (pictures waiting, none loaded by a tap; High contrast) | `B8.PNG` |
+| B1–B16 | see the table above | |
 | V1 | ⬜ not run yet (`<script>` on `before-test`) | |
-| V2 | ⬜ missing (can reuse B7) | |
+| V2 | ✅ (same as B7) | `B7.PNG` |
 | T1–T3 | ⬜ not measured yet (taps, time, end-state screenshot) | |
 
-Totals: S1–S16 → 5 full, 4 partial, 7 missing, plus S10b (Undo restored, D6). B1–B16 → 0 of 17 files. V → 0 of 2. T → 0 of 3.
-
-The most important gap for the grade is B1–B16. If you took any of them during the break-it round,
-copy them in as `docs/screenshots/B<n>-<short-description>.png`; there is no need to repeat the tests.
-For the partial S screenshots, one extra screenshot each is enough (e.g. scroll to the top of `cat`
-for S2, scroll down a little on the detail screen for S5 and S6).
+Totals: S1–S16 → 6 full, 6 partial, 4 missing (S3, S4, S8, S12), plus S10b. (An earlier version of this file
+said 5 full and 7 missing before the B files were added; the right count then was 4 full, 4 partial, 8 missing.)
+B1–B15 → 15 files: 6 verified, 4 partial or unclear, 1 showing a problem, 4 not supporting their test. B16 → not
+tested. V → 1 of 2. T → 0 of 3.
 
 Unless a line says otherwise: standard theme, Data saver **off**, normal font size, network **on**.
 
@@ -100,13 +119,13 @@ Unless a line says otherwise: standard theme, Data saver **off**, normal font si
 | B7 | Refused search | Search `<script>`: "The museum could not search for this". |
 | B8 | Very long title, list | Search `page from`, tap **Load more results**, scroll to results 22–25 (very long titles, one with no artist). |
 | B9 | Very long title, detail | Open one of those works. Save it and screenshot the shortened title in the "Saved …" bar. |
-| B10 | Largest font, search | Phone settings → Display → Font size **and** Display size both to the largest. Search `cat`. Include the tab bar. |
+| B10 | Largest font, search | iPhone: Settings → Accessibility → Display & Text Size → Larger Text, slider to the end (Android: Display → Font size and Display size). Keep it on for B10–B14. Search `cat`. Include the tab bar. |
 | B11 | Largest font, detail | Open an artwork; scroll so the Save button and facts show. |
 | B12 | Largest font, settings | Settings tab. |
 | B13 | Largest font + High contrast | High contrast on, any results screen. |
 | B14 | Largest font, Undo bar | Saved tab, tap **Remove**: the Undo bar must sit above the tab bar, not over it. |
 | B15 | Fast taps | Search `cat`, tap **Load more results** five times as fast as you can. The counter must say 40, not 60–120. Also tap **Save** many times fast: only one "Saved" bar. |
-| B16 | Screen reader | TalkBack on (with "Display speech output" on in TalkBack settings → Advanced/Developer settings, so the spoken text shows on screen). Focus a result card, then the detail picture. One screenshot each (B16a, B16b). |
+| B16 | Screen reader (Android only) | TalkBack on. Focus a result card, then the detail picture. **Not tested: no Android phone.** VoiceOver on the iPhone is recorded separately. |
 
 Write down in the table in `docs/break-it.md` what happened in each case, especially anything that
 looked wrong, even if it did not crash.
